@@ -695,7 +695,7 @@ function renderTable() {
                 <td class="subst-cell">${mutation}</td>
                 <td>${complexityBadge}</td>
                 <td class="res-scroll-cell">
-                    <div class="res-scroll-box small text-dark" title="${(r.res || '-').replace(/"/g, '&quot;')}"/g, '&quot;')}">
+                    <div class="res-scroll-box small text-dark" title="${(r.res || '-').replace(/"/g, '&quot;')}">
                         ${r.res || '-'}
                     </div>
                 </td>
@@ -708,7 +708,6 @@ function renderTable() {
                         <button class="btn btn-outline-secondary" onclick="openModalWithTab(${globalIdx}, 'fasta')" title="View copyable FASTA sequences">
                             <i class="bi bi-file-earmark-code me-1"></i> FASTA
                         </button>
-                        ${(r.prot_seq || r.pid) ? <button type="button" class="btn btn-outline-success" onclick="launchBlastp(${globalIdx})" title="Run NCBI BLASTp using protein sequence or accession"><i class="bi bi-search me-1"></i> BLASTp</button> : ''}
                         ${(r.prot_seq || r.pid) ? `<button type="button" class="btn btn-outline-success" onclick="launchBlastp(${globalIdx})" title="Run NCBI BLASTp using protein sequence or accession"><i class="bi bi-search me-1"></i> BLASTp</button>` : ''}
                     </div>
                 </td>
