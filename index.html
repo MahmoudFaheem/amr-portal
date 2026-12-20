@@ -143,10 +143,19 @@
             transform: rotate(-90deg);
         }
             .brand-logo-img {
-            width: 70px;
-            height: 63px;
-            object-fit: contain;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
             flex-shrink: 0;
+            filter: contrast(1.12) saturate(1.15) brightness(1.04);
+            box-shadow: 0 0 0 1px rgba(255, 215, 100, 0.35), 0 2px 8px rgba(0, 0, 0, 0.45);
+            image-rendering: -webkit-optimize-contrast;
+            transition: transform 0.2s ease;
+        }
+        .brand-logo-img:hover {
+            transform: scale(1.08);
         }
         .header-watermark-wrap {
             position: relative;
