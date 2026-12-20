@@ -143,8 +143,8 @@
             transform: rotate(-90deg);
         }
             .brand-logo-img {
-            width: 92px;
-            height: 92px;
+            width: 116px;
+            height: 116px;
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
@@ -155,7 +155,13 @@
             transition: transform 0.2s ease;
         }
         .brand-logo-img:hover {
-            transform: scale(1.08);
+            transform: scale(1.06);
+        }
+        .brand-title {
+            font-size: clamp(2.1rem, 3.2vw, 3rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
         }
         .brand-logo-img:hover {
             transform: scale(1.08);
@@ -179,11 +185,11 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-1">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-2">
     <div class="container-fluid px-4">
         <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="#">
             <img src="GENE_HUNTERS_LOGO.png" alt="AMR Gene Hunters emblem" class="brand-logo-img">
-            <span class="fs-2 text-white fw-bold tracking-tight">GENE HUNTERS</span>
+            <span class="brand-title text-white fw-bold">GENE HUNTERS</span>
         </a>
         <div class="navbar-nav ms-auto flex-row gap-3">
             <a class="nav-link text-white small" href="#analyticsSection">Analytics</a>
