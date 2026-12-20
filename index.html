@@ -143,14 +143,14 @@
             transform: rotate(-90deg);
         }
             .brand-logo-img {
-            width: 116px;
-            height: 116px;
+            width: 144px;
+            height: 144px;
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
             flex-shrink: 0;
             filter: contrast(1.12) saturate(1.15) brightness(1.04);
-            box-shadow: 0 0 0 1px rgba(255, 215, 100, 0.35), 0 2px 8px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 0 0 2px rgba(242, 206, 107, 0.55), 0 4px 14px rgba(0, 0, 0, 0.55);
             image-rendering: -webkit-optimize-contrast;
             transition: transform 0.2s ease;
         }
@@ -158,10 +158,15 @@
             transform: scale(1.06);
         }
         .brand-title {
-            font-size: clamp(2.1rem, 3.2vw, 3rem);
+            font-size: clamp(2.6rem, 4.2vw, 3.8rem);
             line-height: 1;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.02em;
             white-space: nowrap;
+            background: linear-gradient(180deg, #fff3b0 0%, #e5b84b 45%, #b37c1c 85%, #f5d77f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
         }
         .brand-logo-img:hover {
             transform: scale(1.08);
@@ -185,11 +190,11 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-2">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-3">
     <div class="container-fluid px-4">
         <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="#">
             <img src="GENE_HUNTERS_LOGO.png" alt="AMR Gene Hunters emblem" class="brand-logo-img">
-            <span class="brand-title text-white fw-bold">GENE HUNTERS</span>
+            <span class="brand-title fw-bold">GENE HUNTERS</span>
         </a>
         <div class="navbar-nav ms-auto flex-row gap-3">
             <a class="nav-link text-white small" href="#analyticsSection">Analytics</a>
