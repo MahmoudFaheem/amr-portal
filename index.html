@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -313,7 +313,7 @@
                         <th>Complexity</th>
                         <th class="res-scroll-cell">Resistance Profile</th>
                         <th>Reference</th>
-                        <th class="text-end" style="min-width: 190px;">Sequence &amp; Alignment</th>
+                        <th class="text-end" style="min-width: 265px;">Sequence &amp; Alignment</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody">
@@ -695,7 +695,7 @@ function renderTable() {
                 <td class="subst-cell">${mutation}</td>
                 <td>${complexityBadge}</td>
                 <td class="res-scroll-cell">
-                    <div class="res-scroll-box small text-dark" title="${r.res || ''-''}">
+                    <div class="res-scroll-box small text-dark" title="${(r.res || '-').replace(/"/g, '&quot;')}">
                         ${r.res || '-'}
                     </div>
                 </td>
@@ -708,6 +708,7 @@ function renderTable() {
                         <button class="btn btn-outline-secondary" onclick="openModalWithTab(${globalIdx}, 'fasta')" title="View copyable FASTA sequences">
                             <i class="bi bi-file-earmark-code me-1"></i> FASTA
                         </button>
+                        ${(r.prot_seq || r.pid) ? `<button type="button" class="btn btn-outline-success" onclick="launchBlastp(${globalIdx})" title="Run NCBI BLASTp using protein sequence or accession"><i class="bi bi-search me-1"></i> BLASTp</button>` : ''}
                     </div>
                 </td>
             </tr>
@@ -831,6 +832,44 @@ function renderPairwiseAlignment(rec) {
     const wtName = wtRec ? wtRec.name : (rec.wt_pid || 'Reference');
     summarySpan.innerHTML = `Aligned vs <strong>${wtName}</strong> (${rec.wt_pid || '-'}) &bull; <strong class="text-danger">${diffCount} substituted residue${diffCount === 1 ? '' : 's'}</strong> detected`;
     alignContainer.innerHTML = blocksHtml;
+}
+
+function launchBlastp(idx) {
+    const rec = filteredData[idx];
+    if (!rec) return;
+
+    const cleanProt = extractPureSeq(rec.prot_seq);
+    const query = cleanProt
+        ? `>${rec.id || rec.name}_${rec.pid || 'variant'}\n${cleanProt}`
+        : (rec.pid || '').trim();
+
+    if (!query) return;
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://blast.ncbi.nlm.nih.gov/Blast.cgi';
+    form.target = '_blank';
+    form.rel = 'noopener noreferrer';
+
+    const fields = {
+        PAGE: 'Proteins',
+        PROGRAM: 'blastp',
+        BLAST_PROGRAMS: 'blastp',
+        PAGE_TYPE: 'BlastSearch',
+        QUERY: query
+    };
+
+    Object.entries(fields).forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
 }
 
 function openModalWithTab(idx, tabType) {
