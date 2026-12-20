@@ -158,10 +158,14 @@
             transform: scale(1.06);
         }
         .brand-title {
+            display: inline-block;
             font-size: clamp(2.6rem, 4.2vw, 3.8rem);
             line-height: 1;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
             white-space: nowrap;
+            margin-left: 1.15rem;
+            transform: translateX(10px) scaleY(1.24);
+            transform-origin: left center;
             background: linear-gradient(180deg, #fff3b0 0%, #e5b84b 45%, #b37c1c 85%, #f5d77f 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -192,7 +196,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-3">
     <div class="container-fluid px-4">
-        <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="#">
+        <a class="navbar-brand d-flex align-items-center gap-4 py-1" href="#">
             <img src="GENE_HUNTERS_LOGO.png" alt="AMR Gene Hunters emblem" class="brand-logo-img">
             <span class="brand-title fw-bold">GENE HUNTERS</span>
         </a>
