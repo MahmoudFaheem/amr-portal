@@ -1,1059 +1,1010 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
+    <title>Mahmoud Faheem | Microbiologist &amp; Bioinformatician</title>
+    <meta name="description" content="Academic portfolio and research profile of Mahmoud Faheem, microbiologist and bioinformatician focusing on microbial genomics, antimicrobial resistance, metagenomics, and scientific databases.">
+    <meta name="author" content="Mahmoud Faheem Mohamed Faheem">
+    <link rel="canonical" href="https://mahmoudfaheem.github.io/">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>B-LAC Portal | AMR Genes Database</title>
-    <!-- Bootstrap 5 CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        :root {
-            --bs-primary: #0d6efd;
-            --surface-bg: #ffffff;
-            --app-bg: #f8f9fa;
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-        }
-        html, body {
-            max-width: 100vw;
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-        }
-        body {
-            background-color: var(--app-bg);
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #212529;
-        }
-        .navbar {
-            padding-top: calc(0.75rem + var(--safe-top));
-        }
-        .stat-card {
-            border-radius: 0.75rem;
-            border: 1px solid rgba(0,0,0,0.06);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08) !important;
-        }
-        .table-surface {
-            background: var(--surface-bg);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            border: 1px solid rgba(0,0,0,0.06);
-        }
-        .badge-soft-primary { background-color: #e7f1ff; color: #0d6efd; }
-        .badge-soft-secondary { background-color: #f1f3f5; color: #495057; }
-        .badge-soft-success { background-color: #e6f7ef; color: #198754; }
-        .badge-soft-danger { background-color: #ffebe9; color: #cf222e; }
-        .badge-soft-warning { background-color: #fff8e6; color: #9a6700; }
-        .badge-soft-info { background-color: #e8f5fc; color: #0969da; }
-        .subst-cell {
-            min-width: 160px;
-            max-width: 240px;
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-        }
-        .subst-wrap {
-            display: inline-flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            align-items: center;
-        }
-        .res-scroll-cell {
-            min-width: 170px;
-            max-width: 200px;
-        }
-        .res-scroll-box {
-            color: #000000 !important;
-            font-weight: 500;
-            max-width: 190px;
-            overflow-x: auto;
-            white-space: nowrap;
-            padding-bottom: 3px;
-            scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 transparent;
-        }
-        .res-scroll-box::-webkit-scrollbar { height: 4px; }
-        .res-scroll-box::-webkit-scrollbar-track { background: transparent; }
-        .res-scroll-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        .res-scroll-box::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .subst-badge {
-            padding: 0.25rem 0.6rem !important;
-            font-size: 0.78rem;
-            letter-spacing: 0.2px;
-            white-space: nowrap;
-        }
-        .fasta-block {
-            background-color: #1e1e24;
-            color: #76e0a3;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            max-height: 250px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            word-break: break-all;
-        }
-        .alignment-container {
-            background-color: #0f172a;
-            color: #cbd5e1;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            padding: 1.25rem;
-            border-radius: 0.5rem;
-            max-height: 420px;
-            overflow-y: auto;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            line-height: 1.35;
-        }
-        .align-row { white-space: pre; }
-        .align-label { display: inline-block; width: 110px; font-weight: bold; }
-        .align-wt { color: #94a3b8; }
-        .align-var { color: #38bdf8; }
-        .align-match { color: #64748b; }
-        .mut-wt-char {
-            background-color: rgba(239, 68, 68, 0.25);
-            color: #fca5a5;
-            font-weight: bold;
-            padding: 0 1px;
-            border-radius: 2px;
-        }
-        .mut-var-char {
-            background-color: #ef4444;
-            color: #ffffff;
-            font-weight: bold;
-            padding: 0 2px;
-            border-radius: 3px;
-            box-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
-        }
-        .mut-indicator { color: #f87171; font-weight: bold; }
-        .interactive-chip {
-            cursor: pointer;
-            transition: all 0.15s ease;
-            user-select: none;
-        }
-        .interactive-chip:hover { transform: scale(1.05); }
-        .collapse-toggle-icon { transition: transform 0.25s ease; }
-        .collapsed .collapse-toggle-icon { transform: rotate(-90deg); }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-        .brand-logo-img {
-            width: 144px;
-            height: 144px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
-            flex-shrink: 0;
-            filter: contrast(1.12) saturate(1.15) brightness(1.04);
-            box-shadow: 0 0 0 2px rgba(242, 206, 107, 0.55), 0 4px 14px rgba(0, 0, 0, 0.55);
-            image-rendering: -webkit-optimize-contrast;
-            transition: transform 0.2s ease;
-        }
-        .brand-logo-img:hover { transform: scale(1.08); }
-        .brand-title {
-            display: inline-block;
-            font-size: clamp(2.6rem, 4.2vw, 3.8rem);
-            line-height: 1;
-            letter-spacing: 0.06em;
-            white-space: nowrap;
-            margin-left: 0.35rem;
-            transform: translateX(4px) scale(1.14, 1.34);
-            transform-origin: left center;
-            background: linear-gradient(180deg, #fff3b0 0%, #e5b84b 45%, #b37c1c 85%, #f5d77f 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
-        }
-        .header-watermark-wrap {
-            position: relative;
-            overflow: hidden;
-        }
-        .header-watermark-wrap::before {
-            content: "";
-            position: absolute;
-            left: -24px;
-            top: -18px;
-            width: 190px;
-            height: 150px;
-            background: url("GENE_HUNTERS_LOGO.png") left center / contain no-repeat;
-            opacity: 0.14;
-            pointer-events: none;
-        }
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mahmoud Faheem | Microbiologist &amp; Bioinformatician">
+    <meta property="og:description" content="Research interests in microbial genomics, antimicrobial resistance, metagenomics, and computational biology.">
+    <meta property="og:url" content="https://mahmoudfaheem.github.io/">
+    <meta property="og:image" content="https://mahmoudfaheem.github.io/profile.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Mahmoud Faheem | Microbiologist &amp; Bioinformatician">
+    <meta name="twitter:description" content="Research interests in microbial genomics, antimicrobial resistance, metagenomics, and computational biology.">
 
-        .filter-row {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .table-responsive {
-            -webkit-overflow-scrolling: touch;
-            border-radius: 0.5rem;
-        }
-        .explorer-controls {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 767.98px) {
-            .navbar .container-fluid {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-                gap: 0.5rem;
-            }
-            .brand-logo-img {
-                width: 58px;
-                height: 58px;
-            }
-            .brand-title {
-                font-size: 1.45rem;
-                margin-left: 0.15rem;
-                transform: none;
-                letter-spacing: 0.04em;
-            }
-            .navbar-nav {
-                width: 100%;
-                justify-content: space-between;
-                margin-left: 0 !important;
-                padding-top: 0.45rem;
-                border-top: 1px solid rgba(255, 255, 255, 0.12);
-                gap: 0.5rem !important;
-            }
-            .navbar-nav .nav-link {
-                font-size: 0.78rem !important;
-                padding: 0.35rem 0.2rem !important;
-            }
-            .container-fluid.px-4 {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-            }
-            .table-surface {
-                padding: 0.9rem;
-            }
-            .stat-card h3 {
-                font-size: 1.25rem;
-            }
-            .filter-row {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                padding-bottom: 0.3rem;
-            }
-            .filter-row::-webkit-scrollbar { display: none; }
-            .filter-row > * {
-                flex: 0 0 auto;
-                white-space: nowrap;
-            }
-            .explorer-controls {
-                width: 100%;
-            }
-            .explorer-controls .form-select,
-            .explorer-controls .form-control {
-                min-width: 0 !important;
-                width: 100% !important;
-            }
-            table th, table td {
-                font-size: 0.8rem;
-                padding: 0.55rem 0.6rem !important;
-                white-space: nowrap;
-            }
-            table th:first-child,
-            table td:first-child {
-                position: sticky;
-                left: 0;
-                z-index: 2;
-                background-color: #ffffff;
-                box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
-            }
-            thead.table-light th:first-child {
-                background-color: #f8f9fa;
-            }
-            .btn, .btn-sm, .page-btn {
-                min-height: 38px;
-            }
-            .modal-dialog {
-                margin: 0.5rem !important;
-                max-width: calc(100vw - 1rem) !important;
-            }
-            .modal-content {
-                max-height: calc(100dvh - 1rem);
-            }
-            .modal-body {
-                padding: 0.9rem !important;
-                padding-bottom: calc(0.9rem + var(--safe-bottom)) !important;
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-            .alignment-container {
-                padding: 0.75rem;
-                font-size: 0.72rem;
-                max-height: 340px;
-            }
-            .align-label {
-                width: 84px;
-            }
-            .fasta-block {
-                font-size: 0.74rem;
-                padding: 0.75rem;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-3">
-    <div class="container-fluid px-4 flex-wrap">
-        <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="#">
-            <img src="GENE_HUNTERS_LOGO.png" alt="AMR Gene Hunters emblem" class="brand-logo-img">
-            <span class="brand-title fw-bold">GENE HUNTERS</span>
-        </a>
-        <div class="navbar-nav ms-auto flex-row gap-3">
-            <a class="nav-link text-white small" href="#analyticsSection">Analytics</a>
-            <a class="nav-link text-white small" href="#explorerSection">Variant Explorer</a>
-            <a class="nav-link text-white small" href="#explorerSection" onclick="document.getElementById('searchInput')?.focus()">BLASTp Search</a>
-        </div>
-    </div>
-</nav>
-
-<div class="container-fluid px-4 flex-wrap">
-    <!-- Header -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-        <div>
-            <h4 class="fw-bold mb-0">AMR Genes Database</h4>
-            <p class="text-muted small mb-0">Curated &beta;-lactamase sequence variants, allelic mutation complexity, pairwise alignments, and resistance phenotypes.</p>
-        </div>
-        <div class="d-flex gap-2 mt-2 mt-md-0">
-            <button type="button" class="btn btn-sm btn-light border d-flex align-items-center px-3 py-2 shadow-sm rounded-pill fw-semibold text-dark" data-bs-toggle="modal" data-bs-target="#teamModal" title="Meet the research team">
-                <i class="bi bi-people-fill me-2 text-primary"></i> B-LAC Attack Team
-                <i class="bi bi-arrow-up-right-circle ms-2 text-muted small"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- 4-Card Summary Grid -->
-    <div class="row g-2 g-md-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card shadow-sm border-0 p-3 h-100">
-                <span class="text-muted small fw-semibold">Total Curated Alleles</span>
-                <h3 class="fw-bold text-dark my-1" id="statTotal">--</h3>
-                <span class="small text-muted">Curated AMR Registry</span>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card shadow-sm border-0 p-3 h-100">
-                <span class="text-muted small fw-semibold">Substituted Alleles</span>
-                <h3 class="fw-bold text-primary my-1" id="statMutants">--</h3>
-                <span class="small text-muted">Single &amp; Multi-site variants</span>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card shadow-sm border-0 p-3 h-100">
-                <span class="text-muted small fw-semibold">Complex Mutants (4+ Sites)</span>
-                <h3 class="fw-bold text-danger my-1" id="statComplex">--</h3>
-                <span class="small text-muted">Hyper-mutated lineages</span>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card shadow-sm border-0 p-3 h-100">
-                <span class="text-muted small fw-semibold">Top Mutational Residues</span>
-                <h3 class="fw-bold text-dark my-1">Pos 35 &amp; 238</h3>
-                <span class="small text-muted">Active site &amp; ESBL gateways</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Collapsible Analytics Section Header -->
-    <div class="d-flex justify-content-between align-items-center mb-3 pt-2" id="analyticsSection">
-        <div class="d-flex align-items-center gap-2">
-            <h5 class="fw-bold text-dark mb-0"><i class="bi bi-graph-up text-primary me-2"></i>Interactive Analytics</h5>
-        </div>
-        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#analyticsCollapse" aria-expanded="true" id="collapseBtn">
-            <span id="collapseText">Hide Analytics</span>
-            <i class="bi bi-chevron-up collapse-toggle-icon"></i>
-        </button>
-    </div>
-
-    <!-- Foldable / Collapsible Analytics 4-Grid Container -->
-    <div class="collapse show" id="analyticsCollapse">
-        <div class="row g-3 mb-4">
-            <div class="col-xl-3 col-md-6">
-                <div class="card shadow-sm border-0 p-3 h-100">
-                    <div class="mb-3">
-                        <h6 class="fw-bold text-dark mb-0">Host Genus Breakdown</h6>
-                    </div>
-                    <div style="position: relative; height: 250px;">
-                        <canvas id="genusChart"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card shadow-sm border-0 p-3 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="fw-bold text-dark mb-0">Mutation Complexity</h6>
-                        <span class="badge badge-soft-primary rounded-pill">Substitutions / Allele</span>
-                    </div>
-                    <div style="position: relative; height: 250px;">
-                        <canvas id="complexityChart"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card shadow-sm border-0 p-3 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="fw-bold text-dark mb-0">Codon Hotspots</h6>
-                        <span class="badge badge-soft-danger rounded-pill">Most Substituted</span>
-                    </div>
-                    <div style="position: relative; height: 250px;">
-                        <canvas id="hotspotChart"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="card shadow-sm border-0 p-3 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="fw-bold text-dark mb-0">&beta;-Lactamase Families</h6>
-                        <span class="badge badge-soft-secondary rounded-pill">Enzyme Classes</span>
-                    </div>
-                    <div style="position: relative; height: 250px;">
-                        <canvas id="familyChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Interactive Filter Bars -->
-    <div class="card shadow-sm border-0 p-3 mb-4">
-        <div class="filter-row mb-2 pb-2 border-bottom">
-            <span class="small fw-bold text-dark me-2"><i class="bi bi-diagram-3-fill text-primary"></i> Allelic Complexity:</span>
-            <span class="badge bg-light text-dark border interactive-chip px-3 py-2" onclick="filterByComplexity('all')">All Alleles</span>
-            <span class="badge badge-soft-secondary interactive-chip px-3 py-2" onclick="filterByComplexity('0')"><i class="bi bi-circle me-1"></i> Wild-type (0)</span>
-            <span class="badge badge-soft-primary interactive-chip px-3 py-2" onclick="filterByComplexity('1')">Single (1 site)</span>
-            <span class="badge badge-soft-info interactive-chip px-3 py-2" onclick="filterByComplexity('2')">Double (2 sites)</span>
-            <span class="badge badge-soft-warning interactive-chip px-3 py-2" onclick="filterByComplexity('3')">Triple (3 sites)</span>
-            <span class="badge badge-soft-danger interactive-chip px-3 py-2" onclick="filterByComplexity('4+')"><i class="bi bi-lightning-charge me-1"></i> Complex (4+ sites)</span>
-        </div>
-        <div class="filter-row pt-1">
-            <span class="small fw-bold text-dark me-2"><i class="bi bi-crosshair text-danger"></i> Codon Hotspots:</span>
-            <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('238')">Pos 238 (ESBL Gateway)</span>
-            <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('240')">Pos 240 (CAZ Resistance)</span>
-            <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('35')">Pos 35 (Regulatory)</span>
-            <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('164')">Pos 164 (&Omega;-Loop)</span>
-            <span class="badge badge-soft-danger interactive-chip px-2 py-1 small ms-md-auto" onclick="quickSearch('carbapenem')"><i class="bi bi-shield-x me-1"></i> Carbapenemases</span>
-        </div>
-    </div>
-
-    <!-- Variant Explorer Table Surface -->
-    <div class="table-surface mt-2" id="explorerSection">
-        <div class="d-flex flex-wrap justify-content-between align-items-center pb-3 mb-3 border-bottom gap-2">
-            <div>
-                <h5 class="fw-bold text-dark mb-1 fs-5">Variant Explorer</h5>
-                <span class="text-muted small">Searchable mutation catalog, complexity scores, and sequences</span>
-            </div>
-            <div class="explorer-controls">
-                <select id="genusFilter" class="form-select form-select-sm" style="min-width: 170px;">
-                    <option value="">All Genera</option>
-                </select>
-                <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search symbol, ID, mutation, codon..." style="min-width: 240px;">
-            </div>
-        </div>
-
-        <div class="table-responsive">
-            <table class="table align-middle table-hover mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>Code</th>
-                        <th>Variant Symbol</th>
-                        <th>Host Organism</th>
-                        <th>Protein ID</th>
-                        <th class="subst-cell">Substitution(s)</th>
-                        <th>Complexity</th>
-                        <th class="res-scroll-cell">Resistance Profile</th>
-                        <th>Reference</th>
-                        <th class="text-end" style="min-width: 265px;">Sequence &amp; Alignment</th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody">
-                    <tr>
-                        <td colspan="9" class="text-center py-4 text-muted">Loading curated dataset...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Pagination & View All Controls -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-3 border-top gap-2">
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-                <span class="small text-muted" id="recordInfo">Showing 0 of 0 records</span>
-                <button class="btn btn-xs btn-outline-primary rounded-pill px-3 py-1 small fw-semibold" id="btnToggleAll">
-                    <i class="bi bi-arrows-expand me-1"></i> Show All Results
-                </button>
-            </div>
-            <div class="btn-group btn-group-sm" id="paginationGroup">
-                <button class="btn btn-outline-secondary" id="btnPrev">&larr; Previous</button>
-                <button class="btn btn-outline-secondary" id="btnNext">Next &rarr;</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Team Photo Modal -->
-<div class="modal fade" id="teamModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content shadow">
-            <div class="modal-header border-bottom">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-people-fill text-primary fs-5"></i>
-                    <h5 class="modal-title fw-bold mb-0">B-LAC Attack Team</h5>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center p-4">
-                <div class="rounded-3 overflow-hidden shadow-sm border mb-3">
-                    <img src="team.jpg" alt="B-LAC Attack Research Team" class="img-fluid w-100" style="max-height: 520px; object-fit: cover;" onerror="this.src='https://placehold.co/800x480/f1f5f9/0f172a?text=Add+team.jpg+to+repository'">
-                </div>
-                <h4 class="fw-bolder text-black mb-0 text-uppercase" style="font-weight: 800; letter-spacing: 1px;">AMR GENE HUNTERS</h4>
-            </div>
-            <div class="modal-footer border-top">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Modal: Alignment & FASTA Viewer -->
-<div class="modal fade" id="seqModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-bottom">
-                <div>
-                    <h5 class="modal-title fw-bold" id="modalTitle">Sequence Viewer &amp; Alignment</h5>
-                    <span class="small text-muted" id="modalSubtitle">Pairwise alignment against reference wild-type sequence</span>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-4">
-                <ul class="nav nav-tabs mb-3" id="seqTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active fw-bold small" id="align-tab" data-bs-toggle="tab" data-bs-target="#align-tab-pane" type="button" role="tab">
-                            <i class="bi bi-bar-chart-steps me-1 text-primary"></i> Pairwise Alignment &amp; Mutation Highlighter
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold small" id="fasta-tab" data-bs-toggle="tab" data-bs-target="#fasta-tab-pane" type="button" role="tab">
-                            <i class="bi bi-file-earmark-code me-1 text-secondary"></i> Raw FASTA Formats
-                        </button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="seqTabContent">
-                    <div class="tab-pane fade show active" id="align-tab-pane" role="tabpanel">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-1">
-                            <span class="small text-muted" id="alignSummary">Computing alignment...</span>
-                            <span class="small">
-                                <span class="badge mut-var-char me-1">A</span> Red highlight = Substituted amino acid residue
-                            </span>
-                        </div>
-                        <div class="alignment-container" id="alignmentViewer">Loading alignment...</div>
-                    </div>
-
-                    <div class="tab-pane fade" id="fasta-tab-pane" role="tabpanel">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-semibold text-dark small">Nucleotide Gene Sequence (CDS)</span>
-                            <button class="btn btn-xs btn-outline-primary copy-btn" data-target="geneFastaText">
-                                <i class="bi bi-clipboard me-1"></i> Copy
-                            </button>
-                        </div>
-                        <div class="fasta-block mb-3" id="geneFastaText">No sequence available.</div>
-
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-semibold text-dark small">Translated Protein Sequence</span>
-                            <button class="btn btn-xs btn-outline-primary copy-btn" data-target="protFastaText">
-                                <i class="bi bi-clipboard me-1"></i> Copy
-                            </button>
-                        </div>
-                        <div class="fasta-block" id="protFastaText">No sequence available.</div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Chart.js & Bootstrap Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-let allData = [];
-let filteredData = [];
-let pidMap = {};
-let currentPage = 1;
-const defaultPageSize = 15;
-let isShowingAll = false;
-let currentComplexityFilter = 'all';
-const modalInstance = new bootstrap.Modal(document.getElementById('seqModal'));
-
-let chartInstances = {};
-
-function escapeHtml(str) {
-    if (str === null || str === undefined) return '';
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
-
-fetch('data.json')
-    .then(r => r.json())
-    .then(data => {
-        allData = data;
-        filteredData = data;
-        data.forEach(d => {
-            if (d.pid) pidMap[d.pid.trim()] = d;
-        });
-        initDashboard();
-        renderTable();
-    })
-    .catch(err => {
-        document.getElementById('tableBody').innerHTML =
-            `<tr><td colspan="9" class="text-danger text-center py-4">Error loading data.json: ${escapeHtml(err.message)}</td></tr>`;
-    });
-
-function getMutationCount(r) {
-    if (!r.var_aa) return 0;
-    const parts = r.var_aa.split(',').map(s => s.trim()).filter(Boolean);
-    return parts.length;
-}
-
-function initDashboard() {
-    document.getElementById('statTotal').innerText = allData.length.toLocaleString();
-    const mutantCount = allData.filter(d => getMutationCount(d) > 0).length;
-    document.getElementById('statMutants').innerText = mutantCount.toLocaleString() + ' Alleles';
-    const complexCount = allData.filter(d => getMutationCount(d) >= 4).length;
-    document.getElementById('statComplex').innerText = complexCount.toLocaleString() + ' Alleles';
-
-    const genusSet = new Set(allData.map(d => d.genus).filter(Boolean));
-    const filterSelect = document.getElementById('genusFilter');
-    Array.from(genusSet).sort().forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.innerText = g;
-        filterSelect.appendChild(opt);
-    });
-
-    const genusCounts = {};
-    allData.forEach(d => {
-        const g = d.genus || 'Unclassified';
-        genusCounts[g] = (genusCounts[g] || 0) + 1;
-    });
-    const sortedGenera = Object.entries(genusCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    chartInstances.genus = new Chart(document.getElementById('genusChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: sortedGenera.map(d => d[0]),
-            datasets: [{
-                data: sortedGenera.map(d => d[1]),
-                backgroundColor: ['#0d6efd', '#20c997', '#ffc107', '#fd7e14', '#6f42c1'],
-                borderWidth: 2,
-                borderColor: '#ffffff'
-            }]
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Mahmoud Faheem",
+          "url": "https://mahmoudfaheem.github.io/"
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10, style: 'italic' } } } }
+        {
+          "@type": "Person",
+          "name": "Mahmoud Faheem Mohamed Faheem",
+          "alternateName": "Mahmoud Faheem",
+          "jobTitle": "Microbiologist & Bioinformatician",
+          "affiliation": [
+            { "@type": "Organization", "name": "Modern University for Technology & Information (MTI)" },
+            { "@type": "Organization", "name": "Ain Shams University" }
+          ],
+          "url": "https://mahmoudfaheem.github.io/",
+          "sameAs": [
+            "https://github.com/MahmoudFaheem",
+            "https://github.com/Resistome-lab",
+            "https://linkedin.com/in/mahmoudfaheem",
+            "https://twitter.com/faheemmfm"
+          ]
         }
-    });
+      ]
+    }
+    </script>
 
-    const complexityCounts = { 'Wild-type': 0, 'Single (1)': 0, 'Double (2)': 0, 'Triple (3)': 0, 'Complex (4+)': 0 };
-    allData.forEach(d => {
-        const count = getMutationCount(d);
-        if (count === 0) complexityCounts['Wild-type']++;
-        else if (count === 1) complexityCounts['Single (1)']++;
-        else if (count === 2) complexityCounts['Double (2)']++;
-        else if (count === 3) complexityCounts['Triple (3)']++;
-        else complexityCounts['Complex (4+)']++;
-    });
-    chartInstances.complexity = new Chart(document.getElementById('complexityChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(complexityCounts),
-            datasets: [{
-                data: Object.values(complexityCounts),
-                backgroundColor: ['#6c757d', '#0d6efd', '#0dcaf0', '#ffc107', '#dc3545'],
-                borderWidth: 2,
-                borderColor: '#ffffff'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
-            onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    const keyMap = ['0', '1', '2', '3', '4+'];
-                    filterByComplexity(keyMap[elements[0].index]);
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        warmbg: '#faf9f6',
+                        warmcard: '#ffffff',
+                        darkbg: '#0f1115',
+                        darkcard: '#16181d',
+                        ink: {
+                            900: '#151618', 800: '#26282c', 700: '#3e4147',
+                            600: '#5c6068', 500: '#7c818c', 400: '#9fa4b0',
+                            300: '#c5c9d3', 200: '#e2e5eb', 100: '#f0f2f6', 50: '#f8f9fa'
+                        },
+                        accent: {
+                            DEFAULT: '#2a5b64',
+                            hover: '#1e4249',
+                            light: '#eaf2f4',
+                            dark: '#6aa8b4'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Newsreader"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace']
+                    }
                 }
             }
         }
-    });
+    </script>
 
-    const posCounts = {};
-    allData.forEach(d => {
-        if (d.pos) {
-            const matches = d.pos.match(/\d+/g);
-            if (matches) matches.forEach(p => { posCounts[p] = (posCounts[p] || 0) + 1; });
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        ::selection { background-color: #2a5b64; color: #ffffff; }
+        .editorial-link {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: #9fa4b0;
+            transition: all 0.2s ease;
         }
-    });
-    const sortedHotspots = Object.entries(posCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    chartInstances.hotspot = new Chart(document.getElementById('hotspotChart').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: sortedHotspots.map(d => 'Pos ' + d[0]),
-            datasets: [{
-                label: 'Occurrences',
-                data: sortedHotspots.map(d => d[1]),
-                backgroundColor: 'rgba(220, 53, 69, 0.75)',
-                hoverBackgroundColor: '#dc3545',
-                borderRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, grid: { color: '#f1f3f5' } }, x: { grid: { display: false } } },
-            plugins: { legend: { display: false } },
-            onClick: (e, elements) => {
-                if (elements.length > 0) quickSearch(sortedHotspots[elements[0].index][0]);
-            }
+        .editorial-link:hover { text-decoration-color: #151618; color: #151618; }
+        .dark .editorial-link { text-decoration-color: #5c6068; }
+        .dark .editorial-link:hover { text-decoration-color: #f0f2f6; color: #f0f2f6; }
+
+        #particle-canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            background: transparent;
         }
-    });
 
-    const familyCounts = {};
-    allData.forEach(d => {
-        const sym = d.name.toUpperCase();
-        let fam = 'Other';
-        if (sym.includes('SHV')) fam = 'SHV';
-        else if (sym.includes('TEM')) fam = 'TEM';
-        else if (sym.includes('CTX')) fam = 'CTX-M';
-        else if (sym.includes('OXA')) fam = 'OXA';
-        else if (sym.includes('NDM')) fam = 'NDM';
-        else if (sym.includes('KPC')) fam = 'KPC';
-        else if (sym.includes('VIM')) fam = 'VIM';
-        else if (sym.includes('IMP')) fam = 'IMP';
-        familyCounts[fam] = (familyCounts[fam] || 0) + 1;
-    });
-    const sortedFamilies = Object.entries(familyCounts).sort((a,b) => b[1] - a[1]).slice(0, 6);
-    chartInstances.family = new Chart(document.getElementById('familyChart').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: sortedFamilies.map(d => d[0]),
-            datasets: [{
-                label: 'Variants',
-                data: sortedFamilies.map(d => d[1]),
-                backgroundColor: 'rgba(13, 110, 253, 0.75)',
-                hoverBackgroundColor: '#0d6efd',
-                borderRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, grid: { color: '#f1f3f5' } }, x: { grid: { display: false } } },
-            plugins: { legend: { display: false } }
+        @keyframes editorialFadeSlide {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
-    });
+        .tab-animate { animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    const collapseEl = document.getElementById('analyticsCollapse');
-    collapseEl.addEventListener('shown.bs.collapse', () => {
-        document.getElementById('collapseText').innerText = 'Hide Analytics';
-        Object.values(chartInstances).forEach(c => c.resize());
-    });
-    collapseEl.addEventListener('hidden.bs.collapse', () => {
-        document.getElementById('collapseText').innerText = 'Show Analytics';
-    });
-}
-
-function formatSubstitution(r) {
-    if (!r.var_aa) return '<span class="text-muted small">Wild-type</span>';
-    const wtList = (r.wt_aa || '').split(',').map(s => s.trim()).filter(Boolean);
-    const varList = (r.var_aa || '').split(',').map(s => s.trim()).filter(Boolean);
-    const posList = (r.pos || '').split(',').map(s => s.trim()).filter(Boolean);
-
-    if (wtList.length > 0 && wtList.length === varList.length) {
-        const badges = wtList.map((wt, i) => {
-            const vr = varList[i];
-            const numMatch = wt.match(/\d+/);
-            const posNum = numMatch ? numMatch[0] : (posList[i] || '');
-            const wtChar = wt.replace(/\d+/g, '').trim();
-            const varChar = vr.replace(/\d+/g, '').trim();
-            const label = posNum ? `${escapeHtml(wtChar)}${escapeHtml(posNum)}${escapeHtml(varChar)}` : `${escapeHtml(wt)}&rarr;${escapeHtml(vr)}`;
-            return `<span class="badge badge-soft-primary subst-badge">${label}</span>`;
-        });
-        return `<div class="subst-wrap">${badges.join('')}</div>`;
-    }
-    const fallbackBadges = r.var_aa.split(',').map(s => `<span class="badge badge-soft-primary subst-badge">${escapeHtml(s.trim())}</span>`);
-    return `<div class="subst-wrap">${fallbackBadges.join('')}</div>`;
-}
-
-function getComplexityBadge(r) {
-    const c = getMutationCount(r);
-    if (c === 0) return '<span class="badge badge-soft-secondary rounded-pill">WT (0)</span>';
-    if (c === 1) return '<span class="badge badge-soft-primary rounded-pill">Single (1)</span>';
-    if (c === 2) return '<span class="badge badge-soft-info rounded-pill">Double (2)</span>';
-    if (c === 3) return '<span class="badge badge-soft-warning rounded-pill">Triple (3)</span>';
-    return `<span class="badge badge-soft-danger rounded-pill">Complex (${c})</span>`;
-}
-
-function renderTable() {
-    const tbody = document.getElementById('tableBody');
-    const pageSize = isShowingAll ? filteredData.length : defaultPageSize;
-    const start = isShowingAll ? 0 : (currentPage - 1) * pageSize;
-    const pageRows = filteredData.slice(start, start + pageSize);
-
-    if (pageRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-muted">No variants match your search filter.</td></tr>`;
-        document.getElementById('recordInfo').innerText = 'Showing 0 of 0 records';
-        return;
-    }
-
-    tbody.innerHTML = pageRows.map((r, idx) => {
-        const globalIdx = start + idx;
-        const mutation = formatSubstitution(r);
-        const complexityBadge = getComplexityBadge(r);
-        const pmidLink = r.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(r.pmid)}/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">${escapeHtml(r.pmid)} <i class="bi bi-box-arrow-up-right small"></i></a>` : '-';
-        return `
-            <tr>
-                <td><span class="badge badge-soft-secondary rounded-pill font-monospace">${escapeHtml(r.id)}</span></td>
-                <td><strong class="text-dark">${escapeHtml(r.name)}</strong></td>
-                <td><span class="fst-italic text-dark small">${escapeHtml(r.genus)} ${escapeHtml(r.species)}</span> ${r.strain ? `<span class="badge text-bg-light small">${escapeHtml(r.strain)}</span>` : ''}</td>
-                <td><span class="font-monospace small">${escapeHtml(r.pid || '-')}</span></td>
-                <td class="subst-cell">${mutation}</td>
-                <td>${complexityBadge}</td>
-                <td class="res-scroll-cell">
-                    <div class="res-scroll-box small text-dark" title="${escapeHtml(r.res || '-')}">
-                        ${escapeHtml(r.res || '-')}
-                    </div>
-                </td>
-                <td>${pmidLink}</td>
-                <td class="text-end">
-                    <div class="btn-group btn-group-sm">
-                        <button class="btn btn-primary" onclick="openModalWithTab(${globalIdx}, 'align')" title="View sequence alignment and highlighted substitutions">
-                            <i class="bi bi-bar-chart-steps me-1"></i> Alignment
-                        </button>
-                        <button class="btn btn-outline-secondary" onclick="openModalWithTab(${globalIdx}, 'fasta')" title="View copyable FASTA sequences">
-                            <i class="bi bi-file-earmark-code me-1"></i> FASTA
-                        </button>
-                        ${(r.prot_seq || r.pid) ? `<button type="button" class="btn btn-outline-success" onclick="launchBlastp(${globalIdx})" title="Run NCBI BLASTp using protein sequence or accession"><i class="bi bi-search me-1"></i> BLASTp</button>` : ''}
-                    </div>
-                </td>
-            </tr>
-        `;
-    }).join('');
-
-    const displayStart = filteredData.length === 0 ? 0 : start + 1;
-    const displayEnd = isShowingAll ? filteredData.length : Math.min(start + pageSize, filteredData.length);
-    document.getElementById('recordInfo').innerText =
-        `Showing ${displayStart} to ${displayEnd} of ${filteredData.length.toLocaleString()} records`;
-    document.getElementById('btnPrev').disabled = isShowingAll || currentPage === 1;
-    document.getElementById('btnNext').disabled = isShowingAll || (start + pageSize >= filteredData.length);
-}
-
-document.getElementById('btnToggleAll').addEventListener('click', function() {
-    isShowingAll = !isShowingAll;
-    currentPage = 1;
-    if (isShowingAll) {
-        this.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i> Paginate (15 / page)';
-        this.classList.remove('btn-outline-primary');
-        this.classList.add('btn-primary');
-        document.getElementById('paginationGroup').style.opacity = '0.4';
-    } else {
-        this.innerHTML = '<i class="bi bi-arrows-expand me-1"></i> Show All Results';
-        this.classList.remove('btn-primary');
-        this.classList.add('btn-outline-primary');
-        document.getElementById('paginationGroup').style.opacity = '1';
-    }
-    renderTable();
-});
-
-function extractPureSeq(fasta) {
-    if (!fasta) return '';
-    const lines = fasta.split('\n');
-    let seq = '';
-    for (let l of lines) {
-        l = l.trim();
-        if (!l.startsWith('>')) seq += l;
-    }
-    return seq.replace(/\s+/g, '');
-}
-
-function renderPairwiseAlignment(rec) {
-    const alignContainer = document.getElementById('alignmentViewer');
-    const summarySpan = document.getElementById('alignSummary');
-    const varProtSeq = extractPureSeq(rec.prot_seq);
-    if (!varProtSeq) {
-        alignContainer.innerHTML = '<span class="text-muted">No translated protein sequence deposited for this entry.</span>';
-        summarySpan.innerText = '';
-        return;
-    }
-
-    let wtRec = null;
-    if (rec.wt_pid && pidMap[rec.wt_pid.trim()]) wtRec = pidMap[rec.wt_pid.trim()];
-    const wtProtSeq = wtRec ? extractPureSeq(wtRec.prot_seq) : '';
-
-    if (!wtProtSeq || rec.pid === rec.wt_pid || !rec.var_aa) {
-        summarySpan.innerHTML = `<strong>${escapeHtml(rec.name)}</strong> (${escapeHtml(rec.pid)}) &mdash; <span class="badge bg-secondary">Wild-Type Reference</span> (Length: ${varProtSeq.length} aa)`;
-        let html = '';
-        const blockSize = 60;
-        for (let i = 0; i < varProtSeq.length; i += blockSize) {
-            const sub = varProtSeq.substring(i, i + blockSize);
-            const lineNum = String(i + 1).padStart(4, ' ');
-            html += `<div class="align-row"><span class="align-label text-muted">Seq [${lineNum}]:</span> <span class="align-var">${escapeHtml(sub)}</span></div>`;
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 2px; width: 0%; z-index: 60;
+            background: linear-gradient(90deg, #2a5b64, #6aa8b4);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
         }
-        alignContainer.innerHTML = html;
-        return;
-    }
-
-    const maxLen = Math.max(wtProtSeq.length, varProtSeq.length);
-    let diffCount = 0;
-    let blocksHtml = '';
-    const blockSize = 60;
-    for (let b = 0; b < maxLen; b += blockSize) {
-        const wtChunk = wtProtSeq.substring(b, b + blockSize);
-        const varChunk = varProtSeq.substring(b, b + blockSize);
-        const chunkLen = Math.max(wtChunk.length, varChunk.length);
-        let rowWt = '', rowMatch = '', rowVar = '';
-        for (let i = 0; i < chunkLen; i++) {
-            const w = wtChunk[i] || '-';
-            const v = varChunk[i] || '-';
-            const coord = b + i + 1;
-            if (w === v) {
-                rowWt += escapeHtml(w); rowMatch += '|'; rowVar += escapeHtml(v);
-            } else {
-                diffCount++;
-                rowWt += `<span class="mut-wt-char">${escapeHtml(w)}</span>`;
-                rowMatch += `<span class="mut-indicator">&times;</span>`;
-                rowVar += `<span class="mut-var-char" title="Position ${coord}: ${escapeHtml(w)} &rarr; ${escapeHtml(v)}">${escapeHtml(v)}</span>`;
-            }
+        .editorial-dot-grid {
+            background-image: radial-gradient(rgba(42, 91, 100, 0.14) 1px, transparent 1px);
+            background-size: 22px 22px;
         }
-        const startCoord = String(b + 1).padStart(4, ' ');
-        const endCoord = Math.min(b + blockSize, maxLen);
-        blocksHtml += `
-            <div class="mb-3">
-                <div class="align-row"><span class="align-label align-wt">WT [${startCoord}]:</span> ${rowWt} <span class="text-muted ms-2">${endCoord}</span></div>
-                <div class="align-row"><span class="align-label align-match">Match     :</span> ${rowMatch}</div>
-                <div class="align-row"><span class="align-label align-var">Var [${startCoord}]:</span> ${rowVar} <span class="text-muted ms-2">${endCoord}</span></div>
+        .dark .editorial-dot-grid {
+            background-image: radial-gradient(rgba(106, 168, 180, 0.12) 1px, transparent 1px);
+        }
+        .visual-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .visual-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px -18px rgba(42, 91, 100, 0.35);
+        }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+        .timeline-rail { position: relative; }
+        .timeline-rail::before {
+            content: "";
+            position: absolute;
+            left: 0.35rem; top: 0.5rem; bottom: 0.5rem; width: 1px;
+            background: linear-gradient(to bottom, rgba(42, 91, 100, 0.45), rgba(124, 129, 140, 0.18));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item { opacity: 1; transform: none; transition: none; }
+            .visual-card:hover { transform: none; }
+        }
+        @media print {
+            body { background: white !important; color: #000 !important; font-size: 10pt; line-height: 1.4; }
+            .no-print { display: none !important; }
+            a { text-decoration: none !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
+
+    <div id="scrollProgress" class="scroll-progress-bar no-print" aria-hidden="true"></div>
+
+    <!-- TOP MINIMALIST NAV BAR -->
+    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
+                <span>Mahmoud Faheem</span>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
+                <a href="index.html#about" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
+                <a href="research.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
+                <a href="slides.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Slides</a>
+                <a href="index.html#experience" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
+                <a href="index.html#activities" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
+                <a href="index.html#skills" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
+                <a href="cv.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">CV</a>
+                <a href="index.html#contact" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button id="themeToggle" aria-label="Toggle theme" class="p-2 text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800 transition">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Open mobile menu" class="md:hidden p-2 text-ink-800 dark:text-ink-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
             </div>
-        `;
-    }
-    const wtName = wtRec ? wtRec.name : (rec.wt_pid || 'Reference');
-    summarySpan.innerHTML = `Aligned vs <strong>${escapeHtml(wtName)}</strong> (${escapeHtml(rec.wt_pid || '-')}) &bull; <strong class="text-danger">${diffCount} substituted residue${diffCount === 1 ? '' : 's'}</strong> detected`;
-    alignContainer.innerHTML = blocksHtml;
-}
+        </div>
 
-function launchBlastp(idx) {
-    const rec = filteredData[idx];
-    if (!rec) return;
-    const cleanProt = extractPureSeq(rec.prot_seq);
-    const query = cleanProt
-        ? `>${rec.id || rec.name}_${rec.pid || 'variant'}\n${cleanProt}`
-        : (rec.pid || '').trim();
-    if (!query) return;
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
+            <a href="index.html#about" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">About</a>
+            <a href="research.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
+            <a href="slides.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Selected Slides</a>
+            <a href="index.html#experience" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Experience</a>
+            <a href="index.html#activities" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
+            <a href="index.html#skills" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
+            <a href="cv.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Curriculum Vitae</a>
+            <a href="index.html#contact" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Contact</a>
+        </div>
+    </header>
 
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://blast.ncbi.nlm.nih.gov/Blast.cgi';
-    form.target = '_blank';
-    form.rel = 'noopener noreferrer';
-    Object.entries({
-        PAGE: 'Proteins',
-        PROGRAM: 'blastp',
-        BLAST_PROGRAMS: 'blastp',
-        PAGE_TYPE: 'BlastSearch',
-        QUERY: query
-    }).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-    });
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
-}
+    <!-- MAIN EDITORIAL CONTAINER -->
+    <main id="mainContent" class="tab-animate max-w-6xl mx-auto px-6 py-12 sm:py-16 space-y-20 sm:space-y-24">
 
-function openModalWithTab(idx, tabType) {
-    const rec = filteredData[idx];
-    document.getElementById('modalTitle').innerText = `${rec.name} (${rec.id}) - Sequence Records`;
-    document.getElementById('modalSubtitle').innerText = `Protein ID: ${rec.pid || '-'} | Reference Wild-Type: ${rec.wt_pid || 'None'}`;
-    document.getElementById('geneFastaText').innerText = rec.gene_seq || '>No nucleotide gene sequence deposited';
-    document.getElementById('protFastaText').innerText = rec.prot_seq || '>No protein sequence deposited';
-    renderPairwiseAlignment(rec);
-    const tabId = tabType === 'fasta' ? 'fasta-tab' : 'align-tab';
-    new bootstrap.Tab(document.getElementById(tabId)).show();
-    modalInstance.show();
-}
+        <!-- 1. HERO & RESEARCH IDENTITY -->
+        <section id="about" class="pt-4 pb-4 scroll-mt-20 rounded-xl editorial-dot-grid px-4 sm:px-6 -mx-4 sm:-mx-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+                <div class="md:col-span-7 space-y-5">
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-5xl font-serif font-normal text-ink-900 dark:text-ink-50 tracking-tight leading-[1.1]">
+                            Mahmoud Faheem
+                        </h1>
+                        <p class="text-base sm:text-lg font-serif italic text-accent dark:text-accent-dark">
+                            Graduate student with training in bioinformatics, microbial genomics, metagenomics, and antimicrobial resistance analysis
+                        </p>
+                    </div>
 
-document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const text = document.getElementById(this.getAttribute('data-target')).innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            const original = this.innerHTML;
-            this.innerHTML = '<i class="bi bi-check2"></i> Copied!';
-            setTimeout(() => this.innerHTML = original, 1800);
+                    <div class="space-y-4 text-base sm:text-[1.05rem] leading-relaxed text-ink-800 dark:text-ink-200 font-serif">
+                        <p>
+                            I am a microbiologist and bioinformatician with academic training in pharmaceutical sciences, genomics, and computational biology. My research interests focus on microbial genomics, antimicrobial resistance, and the application of bioinformatics to understanding microbial adaptation and resistance mechanisms.
+                        </p>
+                        <p>
+                            I currently serve as a Teaching Assistant in the Department of Microbiology &amp; Immunology at Modern University for Technology &amp; Information (MTI) while pursuing an MSc in Pharmaceutical Sciences at Ain Shams University. My work spans molecular microbiology, sequence analysis, resistome profiling, and scientific database development.
+                        </p>
+                    </div>
+
+                    <div class="pt-1">
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-2">01 &mdash; Research Interests</span>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-ink-700 dark:text-ink-300">
+                            <span class="px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">Microbial Genomics</span>
+                            <span class="px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">Antimicrobial Resistance</span>
+                            <span class="px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">Metagenomics</span>
+                            <span class="px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">Computational Biology</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-sans">
+                        <a href="research.html" class="nav-tab inline-flex items-center gap-1.5 text-ink-900 dark:text-ink-100 font-medium editorial-link">
+                            <span>Explore Research Projects &rarr;</span>
+                        </a>
+                        <a href="cv.html" class="inline-flex items-center gap-1.5 text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white editorial-link">
+                            <span>Academic CV</span><span class="text-xs font-mono">&nearr;</span>
+                        </a>
+                        <a href="https://github.com/Resistome-lab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white editorial-link">
+                            <span>Resistome-Lab</span><span class="text-xs font-mono">&nearr;</span>
+                        </a>
+                        <a href="https://github.com/MahmoudFaheem" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white editorial-link">
+                            <span>GitHub</span><span class="text-xs font-mono">&nearr;</span>
+                        </a>
+                        <a href="https://linkedin.com/in/mahmoudfaheem" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white editorial-link">
+                            <span>LinkedIn</span><span class="text-xs font-mono">&nearr;</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Particle Stipple Canvas Column -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-full max-w-[340px] rounded overflow-hidden">
+                        <canvas id="particle-canvas" width="440" height="589" role="img" aria-label="Pointillist portrait of Mahmoud Faheem"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. RESEARCH & PROJECTS -->
+        <section id="projects" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-1">02 &mdash; Selected Research &amp; Software</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                        Research &amp; Projects
+                    </h2>
+                </div>
+                <span class="text-xs font-mono text-ink-500">Click any project for methodology &amp; architecture</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8">
+                <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 sm:p-7 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">
+                            Scientific Database &bull; 2017 &mdash; Present
+                        </span>
+                        <a href="https://mahmoudfaheem.github.io/amr-portal/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">
+                            B-LAC Database &rarr;
+                        </a>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                            <a href="projects/amr-database.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">
+                                Antimicrobial Resistance Genes Database
+                            </a>
+                        </h3>
+<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                            A structured relational resource cataloging <strong>1,690+ resistance gene variants</strong>, associated amino acid substitutions, and <strong>3,380+ paired nucleic acid and protein sequences</strong>. Designed to support variant annotation and sequence alignment.
+                        </p>
+<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="B-LAC AMR Database workflow">
+    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Variant Curation</text>
+    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,690+ Variants</text>
+    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">AA Substitutions</text>
+    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Alignment Map</text>
+    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">NT / AA Archive</text>
+    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">3,380+ Seqs</text>
+    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+    <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">B-LAC Portal</text>
+    <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Relational DB</text>
+</svg>
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                        <a href="projects/amr-database.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 sm:p-7 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">
+                            Literature Mining &amp; Database &bull; 2020 &mdash; Present
+                        </span>
+                        <div class="flex flex-col sm:flex-row sm:gap-4 gap-1">
+                            <a href="https://host-pathogen.net/covid/coctail.html" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">Host-Pathogen Network &rarr;</a>
+                            <a href="https://mahmoudfaheem.github.io/coctail/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">COCTAIL Database &rarr;</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                            <a href="projects/coctail.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">
+                                COCTAIL &ndash; COVID-19 Clinical Trial and Intervention Literature Hub
+                            </a>
+                        </h3>
+<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                            An evidence-based literature repository mapping over <strong>1,900 PubMed-indexed COVID-19 clinical and epidemiological trials</strong> through systematic text mining and manual curation. Adopted and hosted on the Faculty of Pharmacy, Cairo University institutional portal and presented at ISCB 2021.
+                        </p>
+<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="COCTAIL Hub pipeline">
+    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Text Mining</text>
+    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">PubMed API</text>
+    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Manual Curation</text>
+    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,900+ Trials</text>
+    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Evidence Index</text>
+    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Clinical &amp; Epi</text>
+    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+    <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">COCTAIL Hub</text>
+    <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">ISCB 2021</text>
+</svg>
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                        <a href="projects/coctail.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
+                        <a href="https://host-pathogen.net/covid/coctail.html" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">Host-Pathogen Network &nearr;</a>
+                        <a href="https://mahmoudfaheem.github.io/coctail/" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">COCTAIL Mirror &nearr;</a>
+                    </div>
+                </article>
+
+                <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 sm:p-7 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">
+                            Open-Source Software &amp; Workflows &bull; Active
+                        </span>
+                        <a href="https://github.com/Resistome-lab" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">Resistome-Lab &rarr;</a>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                            <a href="projects/resistome-lab.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">
+                                Resistome-Lab Computational Resources
+                            </a>
+                        </h3>
+<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                            An open-source computational initiative developing reproducible command-line pipelines, sequence analysis scripts, and statistical tools for microbial genomics, metagenomic resistome profiling, and mobile genetic element (MGE) surveillance.
+                        </p>
+<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="Resistome-Lab metagenomic pipeline">
+    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Sequencing Reads</text>
+    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">FASTQ / FASTA</text>
+    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Read Alignment</text>
+    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Bowtie2 &bull; DIAMOND</text>
+    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome &amp; MGEs</text>
+    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">SAMtools &bull; BEDTools</text>
+    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+    <text x="576" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome-Lab</text>
+    <text x="576" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.65"><tspan x="576" dy="0">Reproducible</tspan><tspan x="576" dy="10">Pipeline</tspan></text>
+</svg>
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                        <a href="projects/resistome-lab.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Explore Workflows &amp; Tools &rarr;</a>
+                        <a href="https://github.com/Resistome-lab" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">github.com/Resistome-lab &nearr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. TECHNICAL SKILLS -->
+        <section id="skills" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-1">03 &mdash; Competencies</span>
+                <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                    Technical Skills
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="visual-card border border-ink-200 dark:border-ink-800 p-5 rounded-lg bg-warmcard dark:bg-darkcard space-y-2.5 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark flex items-center gap-2">
+                        <i data-lucide="dna" class="w-4 h-4"></i>
+                        <span>Bioinformatics &amp; Genomics</span>
+                    </h3>
+                    <p class="font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        Sequence alignment, metagenomic and genomic read processing (FASTQ/FASTA), resistome profiling, variant annotation, and database queries across NCBI, PubMed, BLAST, CARD, BV-BRC, and Ensembl.
+                    </p>
+                </div>
+
+                <div class="visual-card border border-ink-200 dark:border-ink-800 p-5 rounded-lg bg-warmcard dark:bg-darkcard space-y-2.5 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-4 h-4"></i>
+                        <span>Programming &amp; Scripting</span>
+                    </h3>
+                    <p class="font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        R (RStudio), Python, Bash scripting (Linux/Unix), and AWK for data processing and statistical visualization; introductory experience with SQL and PHP.
+                    </p>
+                </div>
+
+                <div class="visual-card border border-ink-200 dark:border-ink-800 p-5 rounded-lg bg-warmcard dark:bg-darkcard space-y-2.5 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Computational Tools</span>
+                    </h3>
+                    <p class="font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        Command-line sequence analysis and alignment workflows using Bowtie2, DIAMOND, SAMtools, BEDTools, and the NCBI SRA Toolkit.
+                    </p>
+                </div>
+
+                <div class="visual-card border border-ink-200 dark:border-ink-800 p-5 rounded-lg bg-warmcard dark:bg-darkcard space-y-2.5 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                    <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark flex items-center gap-2">
+                        <i data-lucide="microscope" class="w-4 h-4"></i>
+                        <span>Molecular &amp; Bench Microbiology</span>
+                    </h3>
+                    <p class="font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        BSL-2 aseptic practices, bacterial isolation and culture, Gram/differential staining, biochemical identification, antimicrobial susceptibility testing (disc diffusion &amp; MIC), genomic DNA extraction (QIAamp), PCR, agarose gel electrophoresis, and MCF-7 cell viability assays (MTT, Trypan blue).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXPERIENCE -->
+        <section id="experience" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-1">04 &mdash; Appointments</span>
+                <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                    Research &amp; Teaching Experience
+                </h2>
+            </div>
+
+            <div class="timeline-rail pl-6 space-y-10">
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2023 &mdash; Present</div>
+                    <div class="md:col-span-3 space-y-1.5">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">
+                            Teaching Assistant &bull; Modern University for Technology &amp; Information (MTI)
+                        </h3>
+                        <div class="text-xs font-sans text-ink-500">Department of Microbiology &amp; Immunology, Faculty of Pharmacy &bull; Cairo, Egypt</div>
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Delivering undergraduate laboratory instruction and technical mentorship in fundamental microbiology and immunology within the Faculty of Pharmacy.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2023 &mdash; 2024</div>
+                    <div class="md:col-span-3 space-y-1.5">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">
+                            Research Intern (Volunteer) &bull; Children's Cancer Hospital Egypt 57357 (CCHE)
+                        </h3>
+                        <div class="text-xs font-sans text-ink-500">Microbiology and Immunology Research Program &bull; Cairo, Egypt</div>
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Participated as a volunteer research intern in the Microbiology and Immunology Research Program.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2020 &mdash; 2022</div>
+                    <div class="md:col-span-3 space-y-1.5">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">
+                            Teaching Assistant &amp; Research Assistant &bull; October 6 University
+                        </h3>
+                        <div class="text-xs font-sans text-ink-500">Faculty of Pharmacy &bull; Giza, Egypt</div>
+                        <ul class="list-disc list-inside text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 space-y-1 pt-1 leading-relaxed">
+                            <li>Supervised undergraduate laboratory cohorts across microbiology and immunology curricula.</li>
+                            <li>Designed and delivered 10 interactive workshops focused on eukaryotic DNA isolation strategies and downstream agarose gel electrophoresis analysis (Biotechnology Unit).</li>
+                            <li>Participated in a cytotoxicity study evaluating MCF-7 breast cancer cell line kinetics; performed cell viability assays using hemocytometer, Trypan blue exclusion, and MTT colorimetric assays (Cell Culture Unit).</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">Summer 2017</div>
+                    <div class="md:col-span-3 space-y-1.5">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">
+                            Research Intern &bull; Faculty of Pharmacy, Cairo University (FOPCU)
+                        </h3>
+                        <div class="text-xs font-sans text-ink-500">Department of Microbiology and Immunology &bull; Cairo, Egypt</div>
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Conducted both in silico and wet-lab experiments on <em>Acinetobacter baumannii</em> strains as part of a research project evaluating a six-month treatment regimen.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. PRESENTATIONS & ACADEMIC ACTIVITIES -->
+        <section id="activities" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-1">05 &mdash; Conferences &amp; Workshops</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                        Presentations &amp; Academic Activities
+                    </h2>
+                </div>
+                <a href="cv.html#conferences" class="text-xs font-mono text-accent dark:text-accent-dark editorial-link">
+                    Full chronological list in CV &nearr;
+                </a>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark">
+                    Conference Presentations &amp; Posters
+                </h3>
+                <div class="divide-y divide-ink-200 dark:divide-ink-800 text-sm border-t border-b border-ink-200 dark:border-ink-800">
+                    <div class="py-4 grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                        <div class="text-xs font-mono text-ink-500 pt-1">Dec 2021 &bull; Poster</div>
+                        <div class="md:col-span-3 space-y-1">
+                            <h4 class="text-base font-serif font-medium text-ink-900 dark:text-white">
+                                Text Mining &ndash; COCTAIL: The COVID-19 Clinical Trial and Intervention Literature Hub
+                            </h4>
+                            <p class="text-xs text-ink-600 dark:text-ink-400 font-sans">
+                                Prof. Ramy K. Aziz (presenting author), <strong>Mahmoud Faheem</strong>, Shaimaa Hegazy
+                            </p>
+                            <p class="text-xs sm:text-sm font-serif text-ink-700 dark:text-ink-300">
+                                International Society for Computational Biology (ISCB) Conference, Colorado, USA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="py-4 grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                        <div class="text-xs font-mono text-ink-500 pt-1">Apr 2018 &bull; Oral Talk</div>
+                        <div class="md:col-span-3 space-y-1">
+                            <h4 class="text-base font-serif font-medium text-ink-900 dark:text-white">
+                                Database of antimicrobial resistance genes: Modeling and predicting the resistome
+                            </h4>
+                            <p class="text-xs text-ink-600 dark:text-ink-400 font-sans">
+                                Presenting members: Shaimaa Hegazy, <strong>Mahmoud Faheem</strong>
+                            </p>
+                            <p class="text-xs sm:text-sm font-serif text-ink-700 dark:text-ink-300">
+                                9th International Scientific Conference of the Faculty of Pharmacy, Cairo University (ISC-FOPCU), Cairo, Egypt.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-sans text-xs uppercase font-semibold tracking-wider text-accent dark:text-accent-dark">
+                    Specialist Courses &amp; Technical Workshops
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-serif">
+                    <div class="p-3.5 rounded-lg border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">
+                        <span class="text-xs font-mono text-ink-500 block">Jul 2025</span>
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Machine Learning in Biomedical Research &amp; Multi-omics Disease Pathways</span>
+                        <span class="text-xs font-sans text-ink-500 block">Arab Biobank Collaborative Network Conference (ABCO)</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">
+                        <span class="text-xs font-mono text-ink-500 block">Apr 2024</span>
+                        <span class="font-medium text-ink-900 dark:text-ink-100">BV-BRC Viral Subspecies Classification Workshop</span>
+                        <span class="text-xs font-sans text-ink-500 block">Bacterial and Viral Bioinformatics Resource Center</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">
+                        <span class="text-xs font-mono text-ink-500 block">Jul 2023</span>
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Ensembl Browser &amp; REST API Training Workshops</span>
+                        <span class="text-xs font-sans text-ink-500 block">EMBL-EBI Ensembl</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">
+                        <span class="text-xs font-mono text-ink-500 block">Nov &ndash; Dec 2022</span>
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Microbial Genomics &amp; MicroGenome Workshops</span>
+                        <span class="text-xs font-sans text-ink-500 block">BV-BRC Training Series</span>
+                    </div>
+                </div>
+            </div>
+
+            <details class="group border border-ink-200 dark:border-ink-800 rounded-lg bg-warmcard dark:bg-darkcard">
+                <summary class="px-5 py-3.5 cursor-pointer list-none flex items-center justify-between text-xs font-mono uppercase tracking-wider text-ink-800 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800/50 transition">
+                    <span>Selected Conferences, Symposia &amp; Webinars (2018 &ndash; 2026)</span>
+                    <span class="text-accent dark:text-accent-dark group-open:rotate-180 transition-transform">&darr;</span>
+                </summary>
+                <div class="px-5 pb-5 pt-2 border-t border-ink-200 dark:border-ink-800 divide-y divide-ink-100 dark:divide-ink-800/80 text-xs font-sans">
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">The Complex Genetics of Aging and Alzheimer's Disease (MARC Webinar)</span>
+                        <span class="font-mono text-ink-500">Mar 2026</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Life in a Phage World &bull; Ahram Canadian University (ACU)</span>
+                        <span class="font-mono text-ink-500">Jan 2026</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">The Human Microbiome in Health and Disease &bull; Future University in Egypt (FUE)</span>
+                        <span class="font-mono text-ink-500">Nov 2025</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Bioactive Molecules from the Human Microbiome (MARC Webinar)</span>
+                        <span class="font-mono text-ink-500">Nov 2025</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Arab Biobank Collaborative Network Conference (ABCO) &bull; Cairo</span>
+                        <span class="font-mono text-ink-500">Jul 2025</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">German-Egyptian Microbiome Research Capacity Building Initiative Symposium &bull; GUC</span>
+                        <span class="font-mono text-ink-500">Nov &ndash; Dec 2024</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">5th Egyptian International Conference on Microbiota &amp; Microbiome in Health and Disease (EICMMHD)</span>
+                        <span class="font-mono text-ink-500">Nov 2024</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">6th Harvard Chan Microbiome Center Symposium: The Microbiome and Cancer</span>
+                        <span class="font-mono text-ink-500">May 2024</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">Egyptian Bioinformatics Workshop Series (4th, 5th, &amp; 6th Editions) &bull; Nile University</span>
+                        <span class="font-mono text-ink-500">2022 &ndash; 2024</span>
+                    </div>
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="font-medium text-ink-900 dark:text-ink-100">24th Biennial Evergreen International Phage Meeting &amp; PATRIC Phage Annotation Workshop</span>
+                        <span class="font-mono text-ink-500">Aug 2021</span>
+                    </div>
+                    <div class="pt-3 text-right">
+                        <a href="cv.html#conferences" class="text-accent dark:text-accent-dark editorial-link">View all 30+ symposia &amp; webinars on CV page &rarr;</a>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 6. EDUCATION -->
+        <section id="education" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3 flex items-baseline justify-between">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-1">06 &mdash; Academic Background</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                        Education
+                    </h2>
+                </div>
+                <a href="cv.html" class="text-xs font-mono text-accent dark:text-accent-dark hover:underline inline-flex items-center gap-1">
+                    <span>Full Curriculum Vitae</span><span>&nearr;</span>
+                </a>
+            </div>
+
+            <figure class="p-4 rounded-lg border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard">
+                <svg viewBox="0 0 640 74" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200" role="img" aria-label="Academic degree progression timeline">
+                    <line x1="80" y1="32" x2="560" y2="32" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>
+                    <circle cx="110" cy="32" r="7" fill="#2a5b64"/>
+                    <text x="110" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">2013 &ndash; 2018</text>
+                    <text x="110" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">BPharm (Clinical Pharmacy)</text>
+                    <text x="110" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.6">Cairo University</text>
+
+                    <circle cx="320" cy="32" r="7" fill="#2a5b64"/>
+                    <text x="320" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">2020 &ndash; 2021</text>
+                    <text x="320" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">PG Diploma (Genomics &amp; Bioinformatics)</text>
+                    <text x="320" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.6">Cairo University</text>
+
+                    <circle cx="530" cy="32" r="8" fill="#6aa8b4" stroke="#2a5b64" stroke-width="2"/>
+                    <text x="530" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">2021 &ndash; Present</text>
+                    <text x="530" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">MSc (Microbiology &amp; Immunology)</text>
+                    <text x="530" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.6">Ain Shams University</text>
+                </svg>
+            </figure>
+            <div class="timeline-rail pl-6 space-y-8">
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2021 &mdash; Present</div>
+                    <div class="md:col-span-3 space-y-1">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">MSc in Pharmaceutical Sciences (Microbiology &amp; Immunology)</h3>
+                        <div class="text-xs font-sans text-ink-500">Faculty of Pharmacy &bull; Ain Shams University</div>
+                        <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Core coursework completed; currently working on master's project focused on microbial genomics and resistome profiling.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2020 &mdash; 2021</div>
+                    <div class="md:col-span-3 space-y-1">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">Postgraduate Diploma in Genomics &amp; Bioinformatics</h3>
+                        <div class="text-xs font-sans text-ink-500">Faculty of Pharmacy, Cairo University (FOPCU)</div>
+                        <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Advanced training in genomics, multi-omics, high-throughput sequencing data analysis, R, Python, and Linux.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                    <div class="text-xs font-mono text-ink-500 pt-1">2013 &mdash; 2018</div>
+                    <div class="md:col-span-3 space-y-1">
+                        <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">Bachelor of Pharmacy (Clinical Pharmacy)</h3>
+                        <div class="text-xs font-sans text-ink-500">Faculty of Pharmacy, Cairo University (FOPCU)</div>
+                        <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-1">
+                            Five-year professional degree covering pharmaceutical sciences, pharmacotherapy, pharmaceutical microbiology, and infectious diseases.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. PROFESSIONAL AFFILIATION -->
+        <section id="affiliations" class="space-y-8 scroll-mt-20">
+            <div class="border-b border-ink-200 dark:border-ink-800 pb-3">
+                <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">
+                    Professional Affiliation
+                </h2>
+            </div>
+
+            <article class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8">
+                <div class="text-xs font-mono text-ink-500 pt-1">Member</div>
+                <div class="md:col-span-3 space-y-1">
+                    <h3 class="text-base font-serif font-medium text-ink-900 dark:text-ink-100">Applied Microbiology International (AMI)</h3>
+                    <div class="text-xs font-sans text-ink-500">International Professional Society</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 8. CONTACT -->
+        <section id="contact" class="space-y-6 pt-6 border-t border-ink-200 dark:border-ink-800 scroll-mt-20">
+            <h2 class="text-2xl sm:text-3xl font-serif text-ink-900 dark:text-ink-50 font-normal">Contact</h2>
+            <div class="space-y-3 text-sm font-sans">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+                    <span class="w-20 text-xs font-mono uppercase text-ink-500">Email</span>
+                    <a href="mailto:mahmoudfm.faheem@gmail.com" class="text-ink-900 dark:text-ink-100 editorial-link">mahmoudfm.faheem@gmail.com</a>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6">
+                    <span class="w-20 text-xs font-mono uppercase text-ink-500">Profiles</span>
+                    <div class="flex flex-wrap items-center gap-4 text-ink-800 dark:text-ink-200">
+                        <a href="https://linkedin.com/in/mahmoudfaheem" target="_blank" rel="noopener noreferrer" class="editorial-link">LinkedIn &nearr;</a>
+                        <a href="https://github.com/MahmoudFaheem" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub &nearr;</a>
+                        <a href="https://twitter.com/faheemmfm" target="_blank" rel="noopener noreferrer" class="editorial-link">X &nearr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="no-print mt-12 border-t border-ink-200/70 dark:border-ink-800/60 py-8 bg-warmbg dark:bg-darkbg text-xs font-mono text-ink-500">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div>&copy; <span id="yearSpan"></span> Mahmoud Faheem Mohamed Faheem</div>
+            <div class="text-[11px] text-ink-400">Microbial Genomics &bull; Antimicrobial Resistance &bull; Computational Biology</div>
+        </div>
+    </footer>
+
+    <script>
+        const yearEl = document.getElementById('yearSpan');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        initTheme();
+
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+                if (typeof initParticles === 'function') initParticles();
+            });
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Particle Stipple Portrait
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        const LOGICAL_W = 440;
+        const LOGICAL_H = 589;
+        const DPR = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = LOGICAL_W * DPR;
+        canvas.height = LOGICAL_H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        let particles = [];
+        let animationFrameId = null;
+        const mouse = { x: -1000, y: -1000, radius: 50 };
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = (e.clientX - rect.left) * (LOGICAL_W / rect.width);
+            mouse.y = (e.clientY - rect.top) * (LOGICAL_H / rect.height);
         });
-    });
-});
+        canvas.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
 
-function filterByComplexity(val) { currentComplexityFilter = val; applyFilters(); }
-function quickSearch(val) { document.getElementById('searchInput').value = val; applyFilters(); }
-document.getElementById('searchInput').addEventListener('input', applyFilters);
-document.getElementById('genusFilter').addEventListener('change', applyFilters);
+        class StippleDot {
+            constructor(originX, originY, radius, alpha, dotColor) {
+                this.originX = originX;
+                this.originY = originY;
+                this.radius = radius;
+                this.alpha = alpha;
+                this.dotColor = dotColor;
+                this.scatter();
+            }
+            scatter() {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 200 + 60;
+                this.x = this.originX + Math.cos(angle) * dist;
+                this.y = this.originY + Math.sin(angle) * dist;
+                this.vx = (Math.random() - 0.5) * 4.5;
+                this.vy = (Math.random() - 0.5) * 4.5;
+                this.ease = Math.random() * 0.055 + 0.03;
+                this.friction = 0.88;
+            }
+            update() {
+                const dx = this.originX - this.x;
+                const dy = this.originY - this.y;
+                this.vx = (this.vx + dx * this.ease) * this.friction;
+                this.vy = (this.vy + dy * this.ease) * this.friction;
+                const mx = this.x - mouse.x;
+                const my = this.y - mouse.y;
+                const distToMouse = Math.hypot(mx, my);
+                if (distToMouse < mouse.radius) {
+                    const force = (mouse.radius - distToMouse) / mouse.radius;
+                    const angle = Math.atan2(my, mx);
+                    this.vx += Math.cos(angle) * force * 11;
+                    this.vy += Math.sin(angle) * force * 11;
+                }
+                this.x += this.vx;
+                this.y += this.vy;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `${this.dotColor}${this.alpha})`;
+                ctx.fill();
+            }
+        }
 
-function applyFilters() {
-    const q = document.getElementById('searchInput').value.toLowerCase().trim();
-    const g = document.getElementById('genusFilter').value;
-    filteredData = allData.filter(d => {
-        const matchGenus = !g || d.genus === g;
-        let matchComplexity = true;
-        const count = getMutationCount(d);
-        if (currentComplexityFilter === '0') matchComplexity = (count === 0);
-        else if (currentComplexityFilter === '1') matchComplexity = (count === 1);
-        else if (currentComplexityFilter === '2') matchComplexity = (count === 2);
-        else if (currentComplexityFilter === '3') matchComplexity = (count === 3);
-        else if (currentComplexityFilter === '4+') matchComplexity = (count >= 4);
-        const matchQuery = !q ||
-            d.name.toLowerCase().includes(q) ||
-            d.id.toLowerCase().includes(q) ||
-            d.pid.toLowerCase().includes(q) ||
-            (d.pos && d.pos.includes(q)) ||
-            (d.var_aa && d.var_aa.toLowerCase().includes(q)) ||
-            (d.res && d.res.toLowerCase().includes(q));
-        return matchGenus && matchComplexity && matchQuery;
-    });
-    currentPage = 1;
-    renderTable();
-}
+        function scatterAllParticles() {
+            for (let i = 0; i < particles.length; i++) particles[i].scatter();
+        }
 
-document.getElementById('btnPrev').addEventListener('click', () => {
-    if (!isShowingAll && currentPage > 1) { currentPage--; renderTable(); }
-});
-document.getElementById('btnNext').addEventListener('click', () => {
-    if (!isShowingAll && (currentPage * defaultPageSize) < filteredData.length) { currentPage++; renderTable(); }
-});
-</script>
+        function triggerEntranceAnimation(el) {
+            if (!el) return;
+            el.classList.remove('tab-animate');
+            void el.offsetWidth;
+            el.classList.add('tab-animate');
+        }
+
+        function initParticles() {
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            particles = [];
+            const isDark = document.documentElement.classList.contains('dark');
+            const dotColor = isDark ? 'rgba(232, 236, 242, ' : 'rgba(21, 22, 24, ';
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = "profile.jpg";
+            img.onload = () => {
+                const off = document.createElement('canvas');
+                off.width = LOGICAL_W;
+                off.height = LOGICAL_H;
+                const offCtx = off.getContext('2d');
+                offCtx.drawImage(img, 0, 0, LOGICAL_W, LOGICAL_H);
+                const data = offCtx.getImageData(0, 0, LOGICAL_W, LOGICAL_H).data;
+                const step = 2;
+                for (let y = 0; y < LOGICAL_H; y += step) {
+                    for (let x = 0; x < LOGICAL_W; x += step) {
+                        const idx = (y * LOGICAL_W + x) * 4;
+                        if (data[idx + 3] < 20) continue;
+                        const lum = data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114;
+                        const tone = isDark ? Math.max(0, (lum - 24) / 200) : Math.max(0, (240 - lum) / 225);
+                        if (tone > 0.08) {
+                            const weighted = Math.pow(tone, 0.68);
+                            const prob = Math.min(0.92, weighted * 0.84 + 0.12);
+                            if (Math.random() < prob) {
+                                const jx = x + (Math.random() - 0.5) * 1.1;
+                                const jy = y + (Math.random() - 0.5) * 1.1;
+                                const radius = Math.max(0.55, Math.min(1.3, weighted * 0.95 + 0.4));
+                                const alpha = Math.max(0.2, Math.min(0.92, weighted * 0.78 + 0.18)).toFixed(2);
+                                particles.push(new StippleDot(jx, jy, radius, alpha, dotColor));
+                            }
+                        }
+                    }
+                }
+                animate();
+            };
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            initParticles();
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const href = tab.getAttribute('href') || '';
+                    const hashIndex = href.indexOf('#');
+                    scatterAllParticles();
+                    triggerEntranceAnimation(document.getElementById('mainContent'));
+                    if (hashIndex !== -1 && (href.startsWith('#') || href.startsWith('index.html#'))) {
+                        const targetId = href.slice(hashIndex + 1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            e.preventDefault();
+                            triggerEntranceAnimation(targetSection);
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            history.replaceState(null, '', '#' + targetId);
+                        }
+                    }
+                });
+            });
+
+            // Scroll Progress & Reveal Observer
+            const bar = document.getElementById('scrollProgress');
+            const updateScroll = () => {
+                if (!bar) return;
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - doc.clientHeight;
+                bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(1) + '%';
+            };
+            window.addEventListener('scroll', updateScroll, { passive: true });
+            updateScroll();
+
+            document.querySelectorAll('section, article').forEach((el, idx) => {
+                if (el.id === 'about') return;
+                el.classList.add('reveal-item');
+                el.style.transitionDelay = Math.min(idx * 30, 150) + 'ms';
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+                document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+            } else {
+                document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+            }
+        });
+    </script>
+<script src="ask-mahmoud.js" defer></script>
 </body>
 </html>
