@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>B-LAC Portal | AMR Genes Database</title>
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,11 +12,21 @@
             --bs-primary: #0d6efd;
             --surface-bg: #ffffff;
             --app-bg: #f8f9fa;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
         }
         body {
             background-color: var(--app-bg);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             color: #212529;
+        }
+        .navbar {
+            padding-top: calc(0.75rem + var(--safe-top));
         }
         .stat-card {
             border-radius: 0.75rem;
@@ -51,7 +61,7 @@
             gap: 4px;
             align-items: center;
         }
-                .res-scroll-cell {
+        .res-scroll-cell {
             min-width: 170px;
             max-width: 200px;
         }
@@ -65,19 +75,10 @@
             scrollbar-width: thin;
             scrollbar-color: #cbd5e1 transparent;
         }
-        .res-scroll-box::-webkit-scrollbar {
-            height: 4px;
-        }
-        .res-scroll-box::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .res-scroll-box::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        .res-scroll-box::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        .res-scroll-box::-webkit-scrollbar { height: 4px; }
+        .res-scroll-box::-webkit-scrollbar-track { background: transparent; }
+        .res-scroll-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .res-scroll-box::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .subst-badge {
             padding: 0.25rem 0.6rem !important;
             font-size: 0.78rem;
@@ -106,6 +107,7 @@
             max-height: 420px;
             overflow-y: auto;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             line-height: 1.35;
         }
         .align-row { white-space: pre; }
@@ -135,14 +137,10 @@
             user-select: none;
         }
         .interactive-chip:hover { transform: scale(1.05); }
+        .collapse-toggle-icon { transition: transform 0.25s ease; }
+        .collapsed .collapse-toggle-icon { transform: rotate(-90deg); }
 
-        .collapse-toggle-icon {
-            transition: transform 0.25s ease;
-        }
-        .collapsed .collapse-toggle-icon {
-            transform: rotate(-90deg);
-        }
-            .brand-logo-img {
+        .brand-logo-img {
             width: 144px;
             height: 144px;
             border-radius: 50%;
@@ -154,9 +152,7 @@
             image-rendering: -webkit-optimize-contrast;
             transition: transform 0.2s ease;
         }
-        .brand-logo-img:hover {
-            transform: scale(1.06);
-        }
+        .brand-logo-img:hover { transform: scale(1.08); }
         .brand-title {
             display: inline-block;
             font-size: clamp(2.6rem, 4.2vw, 3.8rem);
@@ -172,30 +168,133 @@
             color: transparent;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
         }
-        .brand-logo-img:hover {
-            transform: scale(1.08);
+
+        /* Mobile-first responsive polish */
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
         }
-        .header-watermark-wrap {
-            position: relative;
-            overflow: hidden;
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
+            border-radius: 0.5rem;
         }
-        .header-watermark-wrap::before {
-            content: "";
-            position: absolute;
-            left: -24px;
-            top: -18px;
-            width: 190px;
-            height: 150px;
-            background: url("GENE_HUNTERS_LOGO.png") left center / contain no-repeat;
-            opacity: 0.14;
-            pointer-events: none;
+        .explorer-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 767.98px) {
+            .navbar .container-fluid {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                gap: 0.5rem;
+            }
+            .brand-logo-img {
+                width: 58px;
+                height: 58px;
+            }
+            .brand-title {
+                font-size: 1.45rem;
+                margin-left: 0.15rem;
+                transform: none;
+                letter-spacing: 0.04em;
+            }
+            .navbar-nav {
+                width: 100%;
+                justify-content: space-between;
+                margin-left: 0 !important;
+                padding-top: 0.45rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                gap: 0.5rem !important;
+            }
+            .navbar-nav .nav-link {
+                font-size: 0.78rem !important;
+                padding: 0.35rem 0.2rem !important;
+            }
+            .container-fluid.px-4 {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            .table-surface {
+                padding: 0.9rem;
+            }
+            .stat-card h3 {
+                font-size: 1.25rem;
+            }
+            .filter-row {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 0.3rem;
+            }
+            .filter-row::-webkit-scrollbar { display: none; }
+            .filter-row > * {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+            .explorer-controls {
+                width: 100%;
+            }
+            .explorer-controls .form-select,
+            .explorer-controls .form-control {
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+            table th, table td {
+                font-size: 0.8rem;
+                padding: 0.55rem 0.6rem !important;
+                white-space: nowrap;
+            }
+            table th:first-child,
+            table td:first-child {
+                position: sticky;
+                left: 0;
+                z-index: 2;
+                background-color: #ffffff;
+                box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+            }
+            thead.table-light th:first-child {
+                background-color: #f8f9fa;
+            }
+            .btn, .btn-sm, .page-btn {
+                min-height: 38px;
+            }
+            .modal-dialog {
+                margin: 0.5rem !important;
+                max-width: calc(100vw - 1rem) !important;
+            }
+            .modal-content {
+                max-height: calc(100dvh - 1rem);
+            }
+            .modal-body {
+                padding: 0.9rem !important;
+                padding-bottom: calc(0.9rem + var(--safe-bottom)) !important;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .alignment-container {
+                padding: 0.75rem;
+                font-size: 0.72rem;
+                max-height: 340px;
+            }
+            .align-label {
+                width: 84px;
+            }
+            .fasta-block {
+                font-size: 0.74rem;
+                padding: 0.75rem;
+            }
         }
     </style>
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm py-3">
-    <div class="container-fluid px-4">
+    <div class="container-fluid px-4 flex-wrap">
         <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="#">
             <img src="GENE_HUNTERS_LOGO.png" alt="AMR Gene Hunters emblem" class="brand-logo-img">
             <span class="brand-title fw-bold">GENE HUNTERS</span>
@@ -223,30 +322,30 @@
         </div>
     </div>
 
-    <!-- 4-Card Summary Grid -->
-    <div class="row g-3 mb-4">
-        <div class="col-lg-3 col-sm-6">
+    <!-- 4-Card Summary Grid (2x2 on phones, 4-up on desktop) -->
+    <div class="row g-2 g-md-3 mb-4">
+        <div class="col-6 col-lg-3">
             <div class="card stat-card shadow-sm border-0 p-3 h-100">
                 <span class="text-muted small fw-semibold">Total Curated Alleles</span>
                 <h3 class="fw-bold text-dark my-1" id="statTotal">--</h3>
                 <span class="small text-muted">Curated AMR Registry</span>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-6 col-lg-3">
             <div class="card stat-card shadow-sm border-0 p-3 h-100">
                 <span class="text-muted small fw-semibold">Substituted Alleles</span>
                 <h3 class="fw-bold text-primary my-1" id="statMutants">--</h3>
                 <span class="small text-muted">Single &amp; Multi-site variants</span>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-6 col-lg-3">
             <div class="card stat-card shadow-sm border-0 p-3 h-100">
                 <span class="text-muted small fw-semibold">Complex Mutants (4+ Sites)</span>
                 <h3 class="fw-bold text-danger my-1" id="statComplex">--</h3>
                 <span class="small text-muted">Hyper-mutated lineages</span>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-6 col-lg-3">
             <div class="card stat-card shadow-sm border-0 p-3 h-100">
                 <span class="text-muted small fw-semibold">Top Mutational Residues</span>
                 <h3 class="fw-bold text-dark my-1">Pos 35 &amp; 238</h3>
@@ -315,9 +414,9 @@
         </div>
     </div>
 
-    <!-- Interactive Filter Bars -->
+    <!-- Interactive Filter Bars (Swipeable single-row on phones) -->
     <div class="card shadow-sm border-0 p-3 mb-4">
-        <div class="d-flex flex-wrap align-items-center gap-2 mb-2 pb-2 border-bottom">
+        <div class="filter-row mb-2 pb-2 border-bottom">
             <span class="small fw-bold text-dark me-2"><i class="bi bi-diagram-3-fill text-primary"></i> Allelic Complexity:</span>
             <span class="badge bg-light text-dark border interactive-chip px-3 py-2" onclick="filterByComplexity('all')">All Alleles</span>
             <span class="badge badge-soft-secondary interactive-chip px-3 py-2" onclick="filterByComplexity('0')"><i class="bi bi-circle me-1"></i> Wild-type (0)</span>
@@ -326,13 +425,13 @@
             <span class="badge badge-soft-warning interactive-chip px-3 py-2" onclick="filterByComplexity('3')">Triple (3 sites)</span>
             <span class="badge badge-soft-danger interactive-chip px-3 py-2" onclick="filterByComplexity('4+')"><i class="bi bi-lightning-charge me-1"></i> Complex (4+ sites)</span>
         </div>
-        <div class="d-flex flex-wrap align-items-center gap-2 pt-1">
+        <div class="filter-row pt-1">
             <span class="small fw-bold text-dark me-2"><i class="bi bi-crosshair text-danger"></i> Codon Hotspots:</span>
             <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('238')">Pos 238 (ESBL Gateway)</span>
             <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('240')">Pos 240 (CAZ Resistance)</span>
             <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('35')">Pos 35 (Regulatory)</span>
             <span class="badge bg-light text-dark border interactive-chip px-2 py-1 small" onclick="quickSearch('164')">Pos 164 (&Omega;-Loop)</span>
-            <span class="badge badge-soft-danger interactive-chip px-2 py-1 small ms-auto" onclick="quickSearch('carbapenem')"><i class="bi bi-shield-x me-1"></i> Carbapenemases</span>
+            <span class="badge badge-soft-danger interactive-chip px-2 py-1 small ms-md-auto" onclick="quickSearch('carbapenem')"><i class="bi bi-shield-x me-1"></i> Carbapenemases</span>
         </div>
     </div>
 
@@ -343,7 +442,7 @@
                 <h5 class="fw-bold text-dark mb-1 fs-5">Variant Explorer</h5>
                 <span class="text-muted small">Searchable mutation catalog, complexity scores, and sequences</span>
             </div>
-            <div class="d-flex gap-2">
+            <div class="explorer-controls">
                 <select id="genusFilter" class="form-select form-select-sm" style="min-width: 170px;">
                     <option value="">All Genera</option>
                 </select>
@@ -376,7 +475,7 @@
 
         <!-- Pagination & View All Controls -->
         <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-3 border-top gap-2">
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
                 <span class="small text-muted" id="recordInfo">Showing 0 of 0 records</span>
                 <button class="btn btn-xs btn-outline-primary rounded-pill px-3 py-1 small fw-semibold" id="btnToggleAll">
                     <i class="bi bi-arrows-expand me-1"></i> Show All Results
@@ -397,619 +496,4 @@
             <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-people-fill text-primary fs-5"></i>
-                    <h5 class="modal-title fw-bold mb-0">B-LAC Attack Team</h5>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center p-4">
-                <div class="rounded-3 overflow-hidden shadow-sm border mb-3">
-                    <img src="team.jpg" alt="B-LAC Attack Research Team" class="img-fluid w-100" style="max-height: 520px; object-fit: cover;" onerror="this.src='https://placehold.co/800x480/f1f5f9/0f172a?text=Add+team.jpg+to+repository'">
-                </div>
-                <h4 class="fw-bolder text-black mb-0 text-uppercase" style="font-weight: 800; letter-spacing: 1px;">AMR GENE HUNTERS</h4>
-            </div>
-            <div class="modal-footer border-top">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Modal: Alignment & FASTA Viewer -->
-<div class="modal fade" id="seqModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-bottom">
-                <div>
-                    <h5 class="modal-title fw-bold" id="modalTitle">Sequence Viewer &amp; Alignment</h5>
-                    <span class="small text-muted" id="modalSubtitle">Pairwise alignment against reference wild-type sequence</span>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-4">
-                <!-- Navigation Tabs -->
-                <ul class="nav nav-tabs mb-3" id="seqTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active fw-bold small" id="align-tab" data-bs-toggle="tab" data-bs-target="#align-tab-pane" type="button" role="tab">
-                            <i class="bi bi-bar-chart-steps me-1 text-primary"></i> Pairwise Alignment &amp; Mutation Highlighter
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link fw-bold small" id="fasta-tab" data-bs-toggle="tab" data-bs-target="#fasta-tab-pane" type="button" role="tab">
-                            <i class="bi bi-file-earmark-code me-1 text-secondary"></i> Raw FASTA Formats
-                        </button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="seqTabContent">
-                    <!-- Tab 1: Alignment Viewer -->
-                    <div class="tab-pane fade show active" id="align-tab-pane" role="tabpanel">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="small text-muted" id="alignSummary">Computing alignment...</span>
-                            <span class="small">
-                                <span class="badge mut-var-char me-1">A</span> Red highlight = Substituted amino acid residue
-                            </span>
-                        </div>
-                        <div class="alignment-container" id="alignmentViewer">Loading alignment...</div>
-                    </div>
-
-                    <!-- Tab 2: Raw FASTA -->
-                    <div class="tab-pane fade" id="fasta-tab-pane" role="tabpanel">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-semibold text-dark small">Nucleotide Gene Sequence (CDS)</span>
-                            <button class="btn btn-xs btn-outline-primary copy-btn" data-target="geneFastaText">
-                                <i class="bi bi-clipboard me-1"></i> Copy
-                            </button>
-                        </div>
-                        <div class="fasta-block mb-3" id="geneFastaText">No sequence available.</div>
-
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-semibold text-dark small">Translated Protein Sequence</span>
-                            <button class="btn btn-xs btn-outline-primary copy-btn" data-target="protFastaText">
-                                <i class="bi bi-clipboard me-1"></i> Copy
-                            </button>
-                        </div>
-                        <div class="fasta-block" id="protFastaText">No sequence available.</div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Chart.js & Bootstrap Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-let allData = [];
-let filteredData = [];
-let pidMap = {};
-let currentPage = 1;
-const defaultPageSize = 15;
-let isShowingAll = false;
-let currentComplexityFilter = 'all';
-const modalInstance = new bootstrap.Modal(document.getElementById('seqModal'));
-
-let chartInstances = {};
-
-fetch('data.json')
-    .then(r => r.json())
-    .then(data => {
-        allData = data;
-        filteredData = data;
-        
-        data.forEach(d => {
-            if (d.pid) pidMap[d.pid.trim()] = d;
-        });
-
-        initDashboard();
-        renderTable();
-    })
-    .catch(err => {
-        document.getElementById('tableBody').innerHTML = 
-            `<tr><td colspan="9" class="text-danger text-center py-4">Error loading data.json: ${err.message}</td></tr>`;
-    });
-
-function getMutationCount(r) {
-    if (!r.var_aa) return 0;
-    const parts = r.var_aa.split(',').map(s => s.trim()).filter(Boolean);
-    return parts.length;
-}
-
-function initDashboard() {
-    document.getElementById('statTotal').innerText = allData.length.toLocaleString();
-    
-    const mutantCount = allData.filter(d => getMutationCount(d) > 0).length;
-    document.getElementById('statMutants').innerText = mutantCount.toLocaleString() + ' Alleles';
-
-    const complexCount = allData.filter(d => getMutationCount(d) >= 4).length;
-    document.getElementById('statComplex').innerText = complexCount.toLocaleString() + ' Alleles';
-
-    const genusSet = new Set(allData.map(d => d.genus).filter(Boolean));
-    const filterSelect = document.getElementById('genusFilter');
-    Array.from(genusSet).sort().forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.innerText = g;
-        filterSelect.appendChild(opt);
-    });
-
-    // 1. Host Genus Doughnut Chart
-    const genusCounts = {};
-    allData.forEach(d => {
-        const g = d.genus || 'Unclassified';
-        genusCounts[g] = (genusCounts[g] || 0) + 1;
-    });
-
-    const sortedGenera = Object.entries(genusCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    chartInstances.genus = new Chart(document.getElementById('genusChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: sortedGenera.map(d => d[0]),
-            datasets: [{
-                data: sortedGenera.map(d => d[1]),
-                backgroundColor: ['#0d6efd', '#20c997', '#ffc107', '#fd7e14', '#6f42c1'],
-                borderWidth: 2,
-                borderColor: '#ffffff'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10, style: 'italic' } } } }
-        }
-    });
-
-    // 2. Allelic Mutation Complexity Doughnut Chart
-    const complexityCounts = { 'Wild-type': 0, 'Single (1)': 0, 'Double (2)': 0, 'Triple (3)': 0, 'Complex (4+)': 0 };
-    allData.forEach(d => {
-        const count = getMutationCount(d);
-        if (count === 0) complexityCounts['Wild-type']++;
-        else if (count === 1) complexityCounts['Single (1)']++;
-        else if (count === 2) complexityCounts['Double (2)']++;
-        else if (count === 3) complexityCounts['Triple (3)']++;
-        else complexityCounts['Complex (4+)']++;
-    });
-
-    chartInstances.complexity = new Chart(document.getElementById('complexityChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(complexityCounts),
-            datasets: [{
-                data: Object.values(complexityCounts),
-                backgroundColor: ['#6c757d', '#0d6efd', '#0dcaf0', '#ffc107', '#dc3545'],
-                borderWidth: 2,
-                borderColor: '#ffffff'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
-            onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    const idx = elements[0].index;
-                    const keyMap = ['0', '1', '2', '3', '4+'];
-                    filterByComplexity(keyMap[idx]);
-                }
-            }
-        }
-    });
-
-    // 3. Codon Hotspots Bar Chart
-    const posCounts = {};
-    allData.forEach(d => {
-        if (d.pos) {
-            const matches = d.pos.match(/\d+/g);
-            if (matches) {
-                matches.forEach(p => { posCounts[p] = (posCounts[p] || 0) + 1; });
-            }
-        }
-    });
-
-    const sortedHotspots = Object.entries(posCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    chartInstances.hotspot = new Chart(document.getElementById('hotspotChart').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: sortedHotspots.map(d => 'Pos ' + d[0]),
-            datasets: [{
-                label: 'Occurrences',
-                data: sortedHotspots.map(d => d[1]),
-                backgroundColor: 'rgba(220, 53, 69, 0.75)',
-                hoverBackgroundColor: '#dc3545',
-                borderRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, grid: { color: '#f1f3f5' } }, x: { grid: { display: false } } },
-            plugins: { legend: { display: false } },
-            onClick: (e, elements) => {
-                if (elements.length > 0) {
-                    const posNum = sortedHotspots[elements[0].index][0];
-                    quickSearch(posNum);
-                }
-            }
-        }
-    });
-
-    // 4. Beta-Lactamase Family Bar Chart
-    const familyCounts = {};
-    allData.forEach(d => {
-        const sym = d.name.toUpperCase();
-        let fam = 'Other';
-        if (sym.includes('SHV')) fam = 'SHV';
-        else if (sym.includes('TEM')) fam = 'TEM';
-        else if (sym.includes('CTX')) fam = 'CTX-M';
-        else if (sym.includes('OXA')) fam = 'OXA';
-        else if (sym.includes('NDM')) fam = 'NDM';
-        else if (sym.includes('KPC')) fam = 'KPC';
-        else if (sym.includes('VIM')) fam = 'VIM';
-        else if (sym.includes('IMP')) fam = 'IMP';
-        familyCounts[fam] = (familyCounts[fam] || 0) + 1;
-    });
-
-    const sortedFamilies = Object.entries(familyCounts).sort((a,b) => b[1] - a[1]).slice(0, 6);
-    chartInstances.family = new Chart(document.getElementById('familyChart').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: sortedFamilies.map(d => d[0]),
-            datasets: [{
-                label: 'Variants',
-                data: sortedFamilies.map(d => d[1]),
-                backgroundColor: 'rgba(13, 110, 253, 0.75)',
-                hoverBackgroundColor: '#0d6efd',
-                borderRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, grid: { color: '#f1f3f5' } }, x: { grid: { display: false } } },
-            plugins: { legend: { display: false } }
-        }
-    });
-
-    const collapseEl = document.getElementById('analyticsCollapse');
-    collapseEl.addEventListener('shown.bs.collapse', () => {
-        document.getElementById('collapseText').innerText = 'Hide Analytics';
-        Object.values(chartInstances).forEach(c => c.resize());
-    });
-    collapseEl.addEventListener('hidden.bs.collapse', () => {
-        document.getElementById('collapseText').innerText = 'Show Analytics';
-    });
-}
-
-function formatSubstitution(r) {
-    if (!r.var_aa) return '<span class="text-muted small">Wild-type</span>';
-
-    const wtList = (r.wt_aa || '').split(',').map(s => s.trim()).filter(Boolean);
-    const varList = (r.var_aa || '').split(',').map(s => s.trim()).filter(Boolean);
-    const posList = (r.pos || '').split(',').map(s => s.trim()).filter(Boolean);
-
-    if (wtList.length > 0 && wtList.length === varList.length) {
-        const badges = wtList.map((wt, i) => {
-            const vr = varList[i];
-            const numMatch = wt.match(/\d+/);
-            const posNum = numMatch ? numMatch[0] : (posList[i] || '');
-            const wtChar = wt.replace(/\d+/g, '').trim();
-            const varChar = vr.replace(/\d+/g, '').trim();
-            const label = posNum ? `${wtChar}${posNum}${varChar}` : `${wt}&rarr;${vr}`;
-            return `<span class="badge badge-soft-primary subst-badge">${label}</span>`;
-        });
-        return `<div class="subst-wrap">${badges.join('')}</div>`;
-    }
-    
-    // Fallback if wt_aa list length mismatch
-    const fallbackBadges = r.var_aa.split(',').map(s => `<span class="badge badge-soft-primary subst-badge">${s.trim()}</span>`);
-    return `<div class="subst-wrap">${fallbackBadges.join('')}</div>`;
-}
-
-function getComplexityBadge(r) {
-    const c = getMutationCount(r);
-    if (c === 0) return '<span class="badge badge-soft-secondary rounded-pill">WT (0)</span>';
-    if (c === 1) return '<span class="badge badge-soft-primary rounded-pill">Single (1)</span>';
-    if (c === 2) return '<span class="badge badge-soft-info rounded-pill">Double (2)</span>';
-    if (c === 3) return '<span class="badge badge-soft-warning rounded-pill">Triple (3)</span>';
-    return `<span class="badge badge-soft-danger rounded-pill">Complex (${c})</span>`;
-}
-
-function renderTable() {
-    const tbody = document.getElementById('tableBody');
-    const pageSize = isShowingAll ? filteredData.length : defaultPageSize;
-    const start = isShowingAll ? 0 : (currentPage - 1) * pageSize;
-    const pageRows = filteredData.slice(start, start + pageSize);
-
-    if (pageRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-muted">No variants match your search filter.</td></tr>`;
-        document.getElementById('recordInfo').innerText = 'Showing 0 of 0 records';
-        return;
-    }
-
-    tbody.innerHTML = pageRows.map((r, idx) => {
-        const globalIdx = start + idx;
-        const mutation = formatSubstitution(r);
-        const complexityBadge = getComplexityBadge(r);
-        const pmidLink = r.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" class="text-decoration-none">${r.pmid} <i class="bi bi-box-arrow-up-right small"></i></a>` : '-';
-        
-        return `
-            <tr>
-                <td><span class="badge badge-soft-secondary rounded-pill font-monospace">${r.id}</span></td>
-                <td><strong class="text-dark">${r.name}</strong></td>
-                <td><span class="fst-italic text-dark small">${r.genus} ${r.species}</span> ${r.strain ? `<span class="badge text-bg-light small">${r.strain}</span>` : ''}</td>
-                <td><span class="font-monospace small">${r.pid || '-'}</span></td>
-                <td class="subst-cell">${mutation}</td>
-                <td>${complexityBadge}</td>
-                <td class="res-scroll-cell">
-                    <div class="res-scroll-box small text-dark" title="${(r.res || '-').replace(/"/g, '&quot;')}">
-                        ${r.res || '-'}
-                    </div>
-                </td>
-                <td>${pmidLink}</td>
-                <td class="text-end">
-                    <div class="btn-group btn-group-sm">
-                        <button class="btn btn-primary" onclick="openModalWithTab(${globalIdx}, 'align')" title="View sequence alignment and highlighted substitutions">
-                            <i class="bi bi-bar-chart-steps me-1"></i> Alignment
-                        </button>
-                        <button class="btn btn-outline-secondary" onclick="openModalWithTab(${globalIdx}, 'fasta')" title="View copyable FASTA sequences">
-                            <i class="bi bi-file-earmark-code me-1"></i> FASTA
-                        </button>
-                        ${(r.prot_seq || r.pid) ? `<button type="button" class="btn btn-outline-success" onclick="launchBlastp(${globalIdx})" title="Run NCBI BLASTp using protein sequence or accession"><i class="bi bi-search me-1"></i> BLASTp</button>` : ''}
-                    </div>
-                </td>
-            </tr>
-        `;
-    }).join('');
-
-    const displayStart = filteredData.length === 0 ? 0 : start + 1;
-    const displayEnd = isShowingAll ? filteredData.length : Math.min(start + pageSize, filteredData.length);
-    document.getElementById('recordInfo').innerText = 
-        `Showing ${displayStart} to ${displayEnd} of ${filteredData.length.toLocaleString()} records`;
-
-    document.getElementById('btnPrev').disabled = isShowingAll || currentPage === 1;
-    document.getElementById('btnNext').disabled = isShowingAll || (start + pageSize >= filteredData.length);
-}
-
-// Toggle between Paginated and Show All Results
-document.getElementById('btnToggleAll').addEventListener('click', function() {
-    isShowingAll = !isShowingAll;
-    currentPage = 1;
-    if (isShowingAll) {
-        this.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i> Paginate (15 / page)';
-        this.classList.remove('btn-outline-primary');
-        this.classList.add('btn-primary');
-        document.getElementById('paginationGroup').style.opacity = '0.4';
-    } else {
-        this.innerHTML = '<i class="bi bi-arrows-expand me-1"></i> Show All Results';
-        this.classList.remove('btn-primary');
-        this.classList.add('btn-outline-primary');
-        document.getElementById('paginationGroup').style.opacity = '1';
-    }
-    renderTable();
-});
-
-function extractPureSeq(fasta) {
-    if (!fasta) return '';
-    const lines = fasta.split('\n');
-    let seq = '';
-    for (let l of lines) {
-        l = l.trim();
-        if (!l.startsWith('>')) seq += l;
-    }
-    return seq.replace(/\s+/g, '');
-}
-
-function renderPairwiseAlignment(rec) {
-    const alignContainer = document.getElementById('alignmentViewer');
-    const summarySpan = document.getElementById('alignSummary');
-    
-    const varProtSeq = extractPureSeq(rec.prot_seq);
-    if (!varProtSeq) {
-        alignContainer.innerHTML = '<span class="text-muted">No translated protein sequence deposited for this entry.</span>';
-        summarySpan.innerText = '';
-        return;
-    }
-
-    let wtRec = null;
-    if (rec.wt_pid && pidMap[rec.wt_pid.trim()]) {
-        wtRec = pidMap[rec.wt_pid.trim()];
-    }
-
-    const wtProtSeq = wtRec ? extractPureSeq(wtRec.prot_seq) : '';
-
-    if (!wtProtSeq || rec.pid === rec.wt_pid || !rec.var_aa) {
-        summarySpan.innerHTML = `<strong>${rec.name}</strong> (${rec.pid}) &mdash; <span class="badge bg-secondary">Wild-Type Reference</span> (Length: ${varProtSeq.length} aa)`;
-        let html = '';
-        const blockSize = 60;
-        for (let i = 0; i < varProtSeq.length; i += blockSize) {
-            const sub = varProtSeq.substring(i, i + blockSize);
-            const lineNum = String(i + 1).padStart(4, ' ');
-            html += `<div class="align-row"><span class="align-label text-muted">Seq [${lineNum}]:</span> <span class="align-var">${sub}</span></div>`;
-        }
-        alignContainer.innerHTML = html;
-        return;
-    }
-
-    const maxLen = Math.max(wtProtSeq.length, varProtSeq.length);
-    let diffCount = 0;
-    const diffPositions = [];
-    let blocksHtml = '';
-    const blockSize = 60;
-
-    for (let b = 0; b < maxLen; b += blockSize) {
-        const wtChunk = wtProtSeq.substring(b, b + blockSize);
-        const varChunk = varProtSeq.substring(b, b + blockSize);
-        const chunkLen = Math.max(wtChunk.length, varChunk.length);
-
-        let rowWt = '';
-        let rowMatch = '';
-        let rowVar = '';
-
-        for (let i = 0; i < chunkLen; i++) {
-            const w = wtChunk[i] || '-';
-            const v = varChunk[i] || '-';
-            const coord = b + i + 1;
-
-            if (w === v) {
-                rowWt += w;
-                rowMatch += '|';
-                rowVar += v;
-            } else {
-                diffCount++;
-                diffPositions.push(`${w}${coord}${v}`);
-                rowWt += `<span class="mut-wt-char">${w}</span>`;
-                rowMatch += `<span class="mut-indicator">&times;</span>`;
-                rowVar += `<span class="mut-var-char" title="Position ${coord}: ${w} &rarr; ${v}">${v}</span>`;
-            }
-        }
-
-        const startCoord = String(b + 1).padStart(4, ' ');
-        const endCoord = Math.min(b + blockSize, maxLen);
-
-        blocksHtml += `
-            <div class="mb-3">
-                <div class="align-row"><span class="align-label align-wt">WT [${startCoord}]:</span> ${rowWt} <span class="text-muted ms-2">${endCoord}</span></div>
-                <div class="align-row"><span class="align-label align-match">Match     :</span> ${rowMatch}</div>
-                <div class="align-row"><span class="align-label align-var">Var [${startCoord}]:</span> ${rowVar} <span class="text-muted ms-2">${endCoord}</span></div>
-            </div>
-        `;
-    }
-
-    const wtName = wtRec ? wtRec.name : (rec.wt_pid || 'Reference');
-    summarySpan.innerHTML = `Aligned vs <strong>${wtName}</strong> (${rec.wt_pid || '-'}) &bull; <strong class="text-danger">${diffCount} substituted residue${diffCount === 1 ? '' : 's'}</strong> detected`;
-    alignContainer.innerHTML = blocksHtml;
-}
-
-function launchBlastp(idx) {
-    const rec = filteredData[idx];
-    if (!rec) return;
-
-    const cleanProt = extractPureSeq(rec.prot_seq);
-    const query = cleanProt
-        ? `>${rec.id || rec.name}_${rec.pid || 'variant'}\n${cleanProt}`
-        : (rec.pid || '').trim();
-
-    if (!query) return;
-
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://blast.ncbi.nlm.nih.gov/Blast.cgi';
-    form.target = '_blank';
-    form.rel = 'noopener noreferrer';
-
-    const fields = {
-        PAGE: 'Proteins',
-        PROGRAM: 'blastp',
-        BLAST_PROGRAMS: 'blastp',
-        PAGE_TYPE: 'BlastSearch',
-        QUERY: query
-    };
-
-    Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        form.appendChild(input);
-    });
-
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
-}
-
-function openModalWithTab(idx, tabType) {
-    const rec = filteredData[idx];
-    document.getElementById('modalTitle').innerText = `${rec.name} (${rec.id}) - Sequence Records`;
-    document.getElementById('modalSubtitle').innerText = `Protein ID: ${rec.pid || '-'} | Reference Wild-Type: ${rec.wt_pid || 'None'}`;
-    
-    document.getElementById('geneFastaText').innerText = rec.gene_seq || '>No nucleotide gene sequence deposited';
-    document.getElementById('protFastaText').innerText = rec.prot_seq || '>No protein sequence deposited';
-
-    renderPairwiseAlignment(rec);
-
-    if (tabType === 'fasta') {
-        const fastaTabTrigger = new bootstrap.Tab(document.getElementById('fasta-tab'));
-        fastaTabTrigger.show();
-    } else {
-        const alignTabTrigger = new bootstrap.Tab(document.getElementById('align-tab'));
-        alignTabTrigger.show();
-    }
-
-    modalInstance.show();
-}
-
-document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const targetId = this.getAttribute('data-target');
-        const text = document.getElementById(targetId).innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            const original = this.innerHTML;
-            this.innerHTML = '<i class="bi bi-check2"></i> Copied!';
-            setTimeout(() => this.innerHTML = original, 1800);
-        });
-    });
-});
-
-function filterByComplexity(val) {
-    currentComplexityFilter = val;
-    applyFilters();
-}
-
-function quickSearch(val) {
-    document.getElementById('searchInput').value = val;
-    applyFilters();
-}
-
-document.getElementById('searchInput').addEventListener('input', applyFilters);
-document.getElementById('genusFilter').addEventListener('change', applyFilters);
-
-function applyFilters() {
-    const q = document.getElementById('searchInput').value.toLowerCase().trim();
-    const g = document.getElementById('genusFilter').value;
-
-    filteredData = allData.filter(d => {
-        const matchGenus = !g || d.genus === g;
-        
-        let matchComplexity = true;
-        const count = getMutationCount(d);
-        if (currentComplexityFilter === '0') matchComplexity = (count === 0);
-        else if (currentComplexityFilter === '1') matchComplexity = (count === 1);
-        else if (currentComplexityFilter === '2') matchComplexity = (count === 2);
-        else if (currentComplexityFilter === '3') matchComplexity = (count === 3);
-        else if (currentComplexityFilter === '4+') matchComplexity = (count >= 4);
-
-        const matchQuery = !q || 
-            d.name.toLowerCase().includes(q) ||
-            d.id.toLowerCase().includes(q) ||
-            d.pid.toLowerCase().includes(q) ||
-            (d.pos && d.pos.includes(q)) ||
-            (d.var_aa && d.var_aa.toLowerCase().includes(q)) ||
-            (d.res && d.res.toLowerCase().includes(q));
-
-        return matchGenus && matchComplexity && matchQuery;
-    });
-
-    currentPage = 1;
-    renderTable();
-}
-
-document.getElementById('btnPrev').addEventListener('click', () => {
-    if (!isShowingAll && currentPage > 1) {
-        currentPage--;
-        renderTable();
-    }
-});
-document.getElementById('btnNext').addEventListener('click', () => {
-    if (!isShowingAll && (currentPage * defaultPageSize) < filteredData.length) {
-        currentPage++;
-        renderTable();
-    }
-});
-</script>
-</body>
-</html>
+                    <h5 class="modal-title fw-bold mb-
